@@ -1,46 +1,35 @@
 <?php
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Headers: Content-Type');
+// api/get-articles.php
 header('Content-Type: application/json');
+header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Methods: GET, OPTIONS');
+header('Access-Control-Allow-Headers: Content-Type');
 
-require_once '../config.php';
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    exit(0);
+}
 
 try {
-    $repo = 'bluvision30-netizen/cfi237-articles';
-    $articlesUrl = "https://api.github.com/repos/$repo/contents/articles.json";
+    // Inclure la configuration Supabase
+    require_once 'supabase-config.php';
     
-    $ch = curl_init();
-    curl_setopt_array($ch, [
-        CURLOPT_URL => $articlesUrl,
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_HTTPHEADER => [
-            "Authorization: token " . GITHUB_TOKEN,
-            "Accept: application/vnd.github.v3+json",
-            "User-Agent: Abu-Media-Dashboard"
-        ]
-    ]);
+    // Récupérer tous les articles avec leurs catégories
+    $response = supabase()
+        ->from('articles')
+        ->select('*, categories(nom, slug)')
+        ->order('created_at', ['ascending' => false])
+        ->execute();
     
-    $response = curl_exec($ch);
-    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
-    
-    if ($httpCode === 200) {
-        $fileData = json_decode($response, true);
-        $content = base64_decode($fileData['content']);
-        $articlesData = json_decode($content, true);
-        
-        echo json_encode([
-            'success' => true,
-            'articles' => $articlesData['articles'] ?? [],
-            'totalArticles' => $articlesData['totalArticles'] ?? 0,
-            'lastUpdate' => $articlesData['lastUpdate'] ?? null
-        ]);
-    } else {
-        throw new Exception('Impossible de charger les articles depuis GitHub');
+    if (isset($response['error'])) {
+        throw new Exception($response['error']['message']);
     }
     
+    echo json_encode([
+        'success' => true,
+        'data' => $response['data']
+    ]);
+    
 } catch (Exception $e) {
-    http_response_code(500);
     echo json_encode([
         'success' => false,
         'error' => $e->getMessage()

@@ -4,8 +4,14 @@
   "description": "Abu Media Group - Site d'actualités",
   "dependencies": {
     "node-fetch": "^2.6.7"
+    
   },
   "engines": {
     "node": "18.x"
+  },
+
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0",
+    "supabase": "^1.0.0"
   }
 }
