@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+   <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YREHG9H5QE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YREHG9H5QE');
+</script>
+   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+   
+<script src="../api/supabase-config.js"></script>
+   
+      <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Meta Tags Essentiels -->
+    <title>Camer Flash Infos - Tous les Articles | Actualités Cameroun | Camerflashinfos</title>
+    <meta name="description" content="Consultez tous les articles de Camer Flash Infos. Actualités, politique, sports, économie, société au Cameroun. Filtrez par catégorie, type et popularité.">
+    <meta name="keywords" content="camer flash infos articles, camerflashinfos actualités, news cameroun, journal camerounais, informations cameroun, articles cameroun, presse camerounaise">
+    <meta name="author" content="Camer Flash Infos">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://camerflashinfos.com/articles.html">
+    <meta property="og:title" content="Camer Flash Infos - Tous les Articles | Actualités Cameroun">
+    <meta property="og:description" content="Consultez tous les articles de Camer Flash Infos. Actualités, politique, sports, économie, société au Cameroun.">
+    <meta property="og:image" content="https://camerflashinfos.com/images/articles-og-image.jpg">
+    <meta property="og:site_name" content="Camer Flash Infos">
+    <meta property="og:locale" content="fr_CM">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://camerflashinfos.com/articles.html">
+    <meta property="twitter:title" content="Camer Flash Infos - Tous les Articles | Actualités Cameroun">
+    <meta property="twitter:description" content="Consultez tous les articles de Camer Flash Infos. Actualités, politique, sports, économie, société au Cameroun.">
+    <meta property="twitter:image" content="https://camerflashinfos.com/images/articles-twitter-image.jpg">
+    <meta property="twitter:site" content="@camerflashinfos">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://camerflashinfos.com/articles.html">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    
+    <!-- Preload des ressources critiques -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    
+    <!-- Schema.org structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Tous les Articles - Camer Flash Infos",
+      "description": "Collection complète de tous les articles d'actualité du Cameroun par Camer Flash Infos",
+      "url": "https://camerflashinfos.com/articles.html",
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": 100,
+        "itemListOrder": "https://schema.org/ItemListOrderDescending",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "Article",
+              "headline": "Actualités récentes du Cameroun",
+              "description": "Dernières actualités politiques, économiques et sociales du Cameroun"
+            }
+          }
+        ]
+      },
+      "publisher": {
+        "@type": "NewsMediaOrganization",
+        "name": "Camer Flash Infos",
+        "alternateName": ["Camerflashinfos", "Camer Flash Infos"],
+        "url": "https://camerflashinfos.com",
+        "logo": "https://camerflashinfos.com/images/logo.png",
+        "sameAs": [
+          "https://www.facebook.com/camerflashinfos",
+          "https://twitter.com/camerflashinfos",
+          "https://www.instagram.com/camerflashinfos"
+        ]
+      },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Accueil",
+            "item": "https://camerflashinfos.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Tous les Articles",
+            "item": "https://camerflashinfos.com/articles.html"
+          }
+        ]
+      }
+    }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #667eea;
+            --dark: #0f172a;
+            --gray: #64748b;
+            --light-gray: #f1f5f9;
+            --success: #22c55e;
+            --danger: #ef4444;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: #fff;
+        }
+        
+        .header {
+            background: var(--dark);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+           /* Améliorations SEO pour le contenu */
+        .breadcrumb {
+            background: var(--light-gray);
+            padding: 1rem 0;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+        
+        .breadcrumb ol {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+        }
+        
+        .breadcrumb li:not(:last-child)::after {
+            content: "›";
+            margin-left: 0.5rem;
+            color: var(--gray);
+        }
+        
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Amélioration de l'accessibilité */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        
+        /* Optimisation des images pour le SEO */
+        .article-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #f8fafc;
+        }
+        
+        /* Amélioration de la sémantique */
+        .category-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.35rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+            white-space: nowrap;
+        }
+        
+        .logo i {
+            color: var(--primary);
+        }
+        
+        .header-search {
+            flex: 1;
+            max-width: 600px;
+            position: relative;
+        }
+        
+        .header-search input {
+            width: 100%;
+            padding: 12px 50px 12px 20px;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 25px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+        
+        .header-search input::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+        
+        .header-search input:focus {
+            outline: none;
+            background: rgba(255,255,255,0.15);
+            border-color: var(--primary);
+        }
+        
+        .header-search-btn {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .header-search-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            margin-top: 10px;
+            max-height: 400px;
+            overflow-y: auto;
+            display: none;
+            z-index: 1000;
+        }
+        
+        .search-results.show {
+            display: block;
+        }
+        
+        .search-result-item {
+            padding: 12px 16px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            cursor: pointer;
+            border-bottom: 1px solid var(--light-gray);
+            transition: background 0.2s;
+        }
+        
+        .search-result-item:hover {
+            background: var(--light-gray);
+        }
+        
+        .search-result-thumb {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        
+        .search-result-info {
+            flex: 1;
+        }
+        
+        .search-result-title {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 4px;
+            font-size: 0.9rem;
+        }
+        
+        .search-result-meta {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+        
+        .nav-back {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        
+        .nav-back:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .page-header {
+            margin: 2rem 0;
+            text-align: center;
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: var(--gray);
+        }
+        
+        .filters-section {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .filter-label {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .filter-select {
+            padding: 10px 14px;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            color: var(--dark);
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .search-bar {
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 14px 50px 14px 20px;
+            border: 2px solid var(--light-gray);
+            border-radius: 25px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+        
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .search-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .active-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 1rem;
+        }
+        
+        .filter-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: var(--primary);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .filter-tag button {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0 4px;
+        }
+        
+        .clear-filters {
+            padding: 6px 14px;
+            background: var(--danger);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .clear-filters:hover {
+            background: #dc2626;
+        }
+        
+        .results-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: var(--light-gray);
+            border-radius: 12px;
+        }
+        
+        .results-count {
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .results-count span {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .article-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        
+        .article-image-wrapper {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .article-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .video-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(239, 68, 68, 0.95);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .article-content {
+            padding: 1.25rem;
+        }
+        
+        .category-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.35rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+        
+        .article-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .article-excerpt {
+            color: var(--gray);
+            font-size: 0.875rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+        
+        .article-stats {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .pagination button {
+            min-width: 40px;
+            height: 40px;
+            border: 2px solid var(--light-gray);
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--dark);
+            transition: all 0.3s;
+        }
+        
+        .pagination button:hover:not(:disabled) {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+        
+        .pagination button.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .pagination button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        
+        .pagination .page-info {
+            padding: 0 1rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 4rem;
+            color: var(--gray);
+        }
+        
+        .loading i {
+            font-size: 3rem;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--gray);
+            grid-column: 1 / -1;
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 1.8rem;
+            }
+            
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .articles-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .results-info {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .header-search {
+                display: none;
+            }
+            
+            .pagination {
+                gap: 4px;
+            }
+            
+            .pagination button {
+                min-width: 35px;
+                height: 35px;
+                font-size: 0.85rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .filters-section {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body itemscope itemtype="https://schema.org/WebPage">
+    <!-- Breadcrumb Navigation -->
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <ol itemscope itemtype="https://schema.org/BreadcrumbList">
+            <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <a href="https://camerflashinfos.com" itemprop="item">
+                    <span itemprop="name">Accueil</span>
+                </a>
+                <meta itemprop="position" content="1">
+            </li>
+            <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <span itemprop="name">Tous les Articles</span>
+                <meta itemprop="position" content="2">
+            </li>
+        </ol>
+    </nav>
+
+    <header class="header" role="banner">
+        <div class="header-container">
+            <!-- Logo avec photo -->
+            <a href="https://camerflashinfos.com" class="logo" aria-label="Camer Flash Infos - Accueil">
+                <div class="logo-icon">
+                    <img src="img/logo-camerflashinfos.jpg" alt="Logo Camer Flash Infos" width="40" height="40" loading="lazy">
+                </div>
+                <div class="logo-text">
+                    <div class="logo-title">Camer Flash Infos</div>
+                    <div class="logo-subtitle">Actualités Cameroun</div>
+                </div>
+            </a>
+            
+            <!-- Search avec aria-label -->
+            <div class="header-search">
+                <input 
+                    type="text" 
+                    id="headerSearchInput" 
+                    placeholder="🔍 Rechercher un article..."
+                    autocomplete="off"
+                    aria-label="Rechercher dans tous les articles"
+                >
+                <button class="header-search-btn" aria-label="Lancer la recherche">
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                </button>
+                <div class="search-results" id="headerSearchResults" role="listbox"></div>
+            </div>
+            
+            <!-- Navigation retour -->
+            <a href="index.html" class="nav-back" aria-label="Retour à l'accueil">
+                <i class="fas fa-home" aria-hidden="true"></i>
+                <span>Accueil</span>
+            </a>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- En-tête de page optimisé -->
+        <header class="page-header">
+            <h1 class="page-title" itemprop="headline">📰 Tous les Articles Camer Flash Infos</h1>
+            <p class="page-subtitle">Découvrez notre collection complète d'<strong>actualités du Cameroun</strong> - Politique, Économie, Sports, Société et International</p>
+        </header>
+
+        <!-- Section de filtres avec balises sémantiques -->
+        <section class="filters-section" aria-labelledby="filters-title">
+            <h2 id="filters-title" class="sr-only">Filtres de recherche</h2>
+            
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label for="filterType" class="filter-label">
+                        <i class="fas fa-layer-group" aria-hidden="true"></i>
+                        Type de contenu
+                    </label>
+                    <select id="filterType" class="filter-select" aria-label="Filtrer par type de contenu">
+                        <option value="">Tous les contenus</option>
+                        <option value="article">📄 Articles écrits</option>
+                        <option value="video">🎥 Vidéos</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filterCategory" class="filter-label">
+                        <i class="fas fa-tags" aria-hidden="true"></i>
+                        Catégorie
+                    </label>
+                    <select id="filterCategory" class="filter-select" aria-label="Filtrer par catégorie">
+                        <option value="">Toutes les catégories</option>
+                        <option value="Politique">Politique Camerounaise</option>
+                        <option value="Économie">Économie Cameroun</option>
+                        <option value="Sports">Sports Cameroun</option>
+                        <option value="Société">Société Camerounaise</option>
+                        <option value="Culture">Culture Cameroun</option>
+                        <option value="Santé">Santé Cameroun</option>
+                        <option value="Technologie">Technologie Cameroun</option>
+                        <option value="International">International</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filterSort" class="filter-label">
+                        <i class="fas fa-sort" aria-hidden="true"></i>
+                        Trier par
+                    </label>
+                    <select id="filterSort" class="filter-select" aria-label="Trier les articles">
+                        <option value="recent">Plus récents</option>
+                        <option value="popular">Plus populaires</option>
+                        <option value="trending">Tendances</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filterSection" class="filter-label">
+                        <i class="fas fa-bookmark" aria-hidden="true"></i>
+                        Section
+                    </label>
+                    <select id="filterSection" class="filter-select" aria-label="Filtrer par section">
+                        <option value="">Toutes les sections</option>
+                        <option value="hero">🌟 À la une</option>
+                        <option value="a-la-une">🔥 En vedette</option>
+                        <option value="featured">⭐ Importants</option>
+                        <option value="trending">📈 Tendances</option>
+                        <option value="videos">🎥 Vidéos</option>
+                        <option value="societe">👥 Société</option>
+                        <option value="events">📅 Événements</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Barre de recherche principale -->
+            <div class="search-bar">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-input" 
+                    placeholder="🔍 Rechercher par titre, auteur ou contenu..."
+                    aria-label="Recherche dans tous les articles"
+                >
+                <button class="search-btn" onclick="applyFilters()" aria-label="Appliquer la recherche">
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <!-- Filtres actifs -->
+            <div class="active-filters" id="activeFilters" aria-live="polite"></div>
+        </section>
+
+        <!-- Informations des résultats -->
+        <div class="results-info">
+            <div class="results-count">
+                <span id="resultsCount">0</span> articles trouvés sur Camer Flash Infos
+            </div>
+            <div class="page-info" id="pageInfo"></div>
+        </div>
+
+        <!-- Grille d'articles avec balises sémantiques -->
+        <main id="main-content">
+            <div class="articles-grid" id="articlesGrid" role="list" aria-label="Liste des articles">
+                <div class="loading">
+                    <i class="fas fa-spinner" aria-hidden="true"></i>
+                    <p>Chargement des articles Camer Flash Infos...</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Pagination -->
+        <nav class="pagination" id="pagination" aria-label="Navigation des pages"></nav>
+    </div>
+
+    <!-- Schema.org pour les articles (dynamique) -->
+
+   <script>
+    const ARTICLES_PER_PAGE = 20;
+    let allArticles = [];
+    let filteredArticles = [];
+    let currentPage = 1;
+    let currentFilters = {
+        type: '',
+        category: '',
+        sort: 'recent',
+        section: '',
+        search: ''
+    };
+function getSlugFromURL() {
+    const path = window.location.pathname;
+    const filename = path.split('/').pop(); // Récupère le nom du fichier
+    return filename.replace('.html', ''); // Enlève .html
+}
+function formatDate(dateString) {
+    const options = { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+    return new Date(dateString).toLocaleDateString('fr-FR', options);
+}
+
+
+
+
+
+    // ✅ 1. OBTENIR URL ARTICLE (SEO Hostinger)
+    function getArticleUrl(article) {
+        if (!article) return '#';
+        
+        // Utiliser le système de pages statiques dans /articles/
+        if (article.slug) {
+            return `/articles/${article.slug}.html`;
+        }
+        
+        // Fallback avec ID
+        return `/article-detail.html?id=${article.id}`;
+    }
+
+    // ✅ 2. TRACKING DES VUES
+    function trackArticleView(articleId) {
+        let views = JSON.parse(localStorage.getItem('article_views') || '{}');
+        views[articleId] = (views[articleId] || 0) + 1;
+        localStorage.setItem('article_views', JSON.stringify(views));
+        console.log(`📊 Vue enregistrée: ${articleId} → ${views[articleId]} vues`);
+    }
+
+    function getArticleViews(articleId) {
+        const views = JSON.parse(localStorage.getItem('article_views') || '{}');
+        return views[articleId] || 0;
+    }
+
+    // ✅ 3. CHARGEMENT DES ARTICLES
+    async function loadArticles() {
+        try {
+            console.log('🔄 Chargement des articles...');
+            const response = await fetch('/articles.json?t=' + Date.now());
+            
+            if (!response.ok) {
+                throw new Error(`Erreur HTTP: ${response.status}`);
+            }
+            
+            const data = await response.json();
+            
+            if (!data.articles) {
+                throw new Error('Format JSON invalide: propriété "articles" manquante');
+            }
+            
+            allArticles = Object.values(data.articles)
+                .filter(article => article && article.id && article.titre)
+                .sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            console.log('📰 Articles chargés:', allArticles.length);
+            
+            // Initialiser les filtres
+            readUrlParams();
+            applyFilters();
+            initAutocomplete();
+            
+        } catch (error) {
+            console.error('❌ Erreur chargement articles:', error);
+            showError(`Erreur: ${error.message}`);
+        }
+    }
+
+    // ✅ 4. LECTURE DES PARAMÈTRES URL
+    function readUrlParams() {
+        const params = new URLSearchParams(window.location.search);
+        
+        if (params.get('type')) {
+            currentFilters.type = params.get('type');
+            document.getElementById('filterType').value = currentFilters.type;
+        }
+        if (params.get('category')) {
+            currentFilters.category = params.get('category');
+            document.getElementById('filterCategory').value = currentFilters.category;
+        }
+        if (params.get('sort')) {
+            currentFilters.sort = params.get('sort');
+            document.getElementById('filterSort').value = currentFilters.sort;
+        }
+        if (params.get('section')) {
+            currentFilters.section = params.get('section');
+            document.getElementById('filterSection').value = currentFilters.section;
+        }
+        if (params.get('search')) {
+            currentFilters.search = params.get('search');
+            document.getElementById('searchInput').value = currentFilters.search;
+        }
+        if (params.get('page')) {
+            currentPage = parseInt(params.get('page')) || 1;
+        }
+    }
+
+    // ✅ 5. MISE À JOUR URL
+    function updateUrl() {
+        const params = new URLSearchParams();
+        
+        if (currentFilters.type) params.set('type', currentFilters.type);
+        if (currentFilters.category) params.set('category', currentFilters.category);
+        if (currentFilters.sort) params.set('sort', currentFilters.sort);
+        if (currentFilters.section) params.set('section', currentFilters.section);
+        if (currentFilters.search) params.set('search', currentFilters.search);
+        if (currentPage > 1) params.set('page', currentPage);
+        
+        const newUrl = params.toString() ? `?${params.toString()}` : window.location.pathname;
+        window.history.replaceState({}, '', newUrl);
+    }
+
+    // ✅ 6. APPLICATION DES FILTRES
+    function applyFilters() {
+        currentFilters.type = document.getElementById('filterType').value;
+        currentFilters.category = document.getElementById('filterCategory').value;
+        currentFilters.sort = document.getElementById('filterSort').value;
+        currentFilters.section = document.getElementById('filterSection').value;
+        currentFilters.search = document.getElementById('searchInput').value.toLowerCase();
+        
+        filteredArticles = allArticles.filter(article => {
+            // Filtrage par type
+            if (currentFilters.type) {
+                const isVideo = article.contentType === 'video' || article.video_url;
+                if (currentFilters.type === 'video' && !isVideo) return false;
+                if (currentFilters.type === 'article' && isVideo) return false;
+            }
+            
+            // Filtrage par catégorie
+            if (currentFilters.category && article.categorie !== currentFilters.category) {
+                return false;
+            }
+            
+            // Filtrage par section
+            if (currentFilters.section) {
+                if (!article.sections || !article.sections.includes(currentFilters.section)) {
+                    return false;
+                }
+            }
+            
+            // Filtrage par recherche
+            if (currentFilters.search) {
+                const searchLower = currentFilters.search;
+                const matchTitle = article.titre.toLowerCase().includes(searchLower);
+                const matchExcerpt = article.extrait.toLowerCase().includes(searchLower);
+                const matchAuthor = article.auteur.toLowerCase().includes(searchLower);
+                
+                if (!matchTitle && !matchExcerpt && !matchAuthor) {
+                    return false;
+                }
+            }
+            
+            return true;
+        });
+        
+        sortArticles();
+        currentPage = 1;
+        updateActiveFilters();
+        displayArticles();
+        updateUrl();
+        updateMetaDescription();
+        updateArticlesSchema();
+    }
+
+    // ✅ 7. TRI DES ARTICLES
+    function sortArticles() {
+        const views = JSON.parse(localStorage.getItem('article_views') || '{}');
+        
+        switch (currentFilters.sort) {
+            case 'popular':
+                // Trier par vues réelles
+                filteredArticles.sort((a, b) => {
+                    const viewsA = views[a.id] || 0;
+                    const viewsB = views[b.id] || 0;
+                    return viewsB - viewsA;
+                });
+                break;
+            case 'trending':
+                // Trier par likes + vues combinés
+                filteredArticles.sort((a, b) => {
+                    const scoreA = (views[a.id] || 0) + (a.likes || 0) * 2;
+                    const scoreB = (views[b.id] || 0) + (b.likes || 0) * 2;
+                    return scoreB - scoreA;
+                });
+                break;
+            case 'recent':
+            default:
+                filteredArticles.sort((a, b) => new Date(b.date) - new Date(a.date));
+                break;
+        }
+    }
+
+    // ✅ 8. MISE À JOUR FILTRES ACTIFS
+    function updateActiveFilters() {
+        const container = document.getElementById('activeFilters');
+        const tags = [];
+        
+        if (currentFilters.type) {
+            const label = currentFilters.type === 'video' ? '🎥 Vidéos' : '📄 Articles';
+            tags.push(`<div class="filter-tag">${label}<button onclick="removeFilter('type')">×</button></div>`);
+        }
+        if (currentFilters.category) {
+            tags.push(`<div class="filter-tag">${currentFilters.category}<button onclick="removeFilter('category')">×</button></div>`);
+        }
+        if (currentFilters.section) {
+            tags.push(`<div class="filter-tag">Section: ${getSectionLabel(currentFilters.section)}<button onclick="removeFilter('section')">×</button></div>`);
+        }
+        if (currentFilters.search) {
+            tags.push(`<div class="filter-tag">Recherche: "${currentFilters.search}"<button onclick="removeFilter('search')">×</button></div>`);
+        }
+        
+        if (tags.length > 0) {
+            tags.push('<button class="clear-filters" onclick="clearAllFilters()">Effacer tout</button>');
+            container.innerHTML = tags.join('');
+        } else {
+            container.innerHTML = '';
+        }
+    }
+
+    // ✅ 9. SUPPRESSION FILTRES
+    function removeFilter(filterName) {
+        currentFilters[filterName] = '';
+        const elementId = 'filter' + filterName.charAt(0).toUpperCase() + filterName.slice(1);
+        const element = document.getElementById(elementId);
+        if (element) element.value = '';
+        if (filterName === 'search') {
+            document.getElementById('searchInput').value = '';
+        }
+        applyFilters();
+    }
+
+    function clearAllFilters() {
+        currentFilters = {
+            type: '',
+            category: '',
+            sort: 'recent',
+            section: '',
+            search: ''
+        };
+        
+        document.getElementById('filterType').value = '';
+        document.getElementById('filterCategory').value = '';
+        document.getElementById('filterSort').value = 'recent';
+        document.getElementById('filterSection').value = '';
+        document.getElementById('searchInput').value = '';
+        
+        applyFilters();
+    }
+
+    function displayArticle(article) {
+    if (!article) {
+        document.body.innerHTML = '<h1>Article non trouvé</h1>';
+        return;
+    }
+
+    // Mettre à jour le titre de la page
+    document.title = article.titre + ' - CAMERFLASHINFOS';
+    
+    // Afficher l'article (ADAPTE ces IDs selon ton HTML)
+    document.getElementById('article-title').textContent = article.titre;
+    document.getElementById('article-date').textContent = formatDate(article.created_at);
+    document.getElementById('article-author').textContent = article.auteur || 'Rédaction CAMERFLASHINFOS';
+    document.getElementById('article-category').textContent = article.categories?.nom || '';
+    document.getElementById('article-views').textContent = article.vues || 0;
+    
+    if (article.image_url) {
+        document.getElementById('article-image').src = article.image_url;
+        document.getElementById('article-image').alt = article.titre;
+    }
+    
+    // Afficher le contenu
+    document.getElementById('article-content').innerHTML = article.contenu;
+    
+    // Si tu as une description/extrait
+    const descElement = document.getElementById('article-description');
+    if (descElement) {
+        descElement.textContent = article.description;
+    }
+}
+
+// Chargement de l'article au démarrage
+document.addEventListener('DOMContentLoaded', async () => {
+    try {
+        const slug = getSlugFromURL();
+        
+        if (!slug) {
+            document.body.innerHTML = '<h1>Slug non trouvé</h1>';
+            return;
+        }
+        
+        console.log('Chargement de l\'article:', slug);
+        
+        const article = await ArticlesAPI.getBySlug(slug);
+        displayArticle(article);
+        
+    } catch (error) {
+        console.error('Erreur:', error);
+        document.body.innerHTML = '<h1>Erreur lors du chargement de l\'article</h1>';
+    }
+});
+
+    // ✅ 11. PAGINATION
+    function updatePagination(totalPages) {
+        const pagination = document.getElementById('pagination');
+        
+        if (totalPages <= 1) {
+            pagination.innerHTML = '';
+            document.getElementById('pageInfo').textContent = '';
+            return;
+        }
+        
+        let html = '';
+        
+        html += `<button onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>
+            <i class="fas fa-chevron-left"></i>
+        </button>`;
+        
+        if (currentPage > 3) {
+            html += `<button onclick="changePage(1)">1</button>`;
+            if (currentPage > 4) {
+                html += `<span class="page-info">...</span>`;
+            }
+        }
+        
+        for (let i = Math.max(1, currentPage - 2); i <= Math.min(totalPages, currentPage + 2); i++) {
+            html += `<button onclick="changePage(${i})" ${i === currentPage ? 'class="active"' : ''}>${i}</button>`;
+        }
+        
+        if (currentPage < totalPages - 2) {
+            if (currentPage < totalPages - 3) {
+                html += `<span class="page-info">...</span>`;
+            }
+            html += `<button onclick="changePage(${totalPages})">${totalPages}</button>`;
+        }
+        
+        html += `<button onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>
+            <i class="fas fa-chevron-right"></i>
+        </button>`;
+        
+        pagination.innerHTML = html;
+        
+        const startItem = (currentPage - 1) * ARTICLES_PER_PAGE + 1;
+        const endItem = Math.min(currentPage * ARTICLES_PER_PAGE, filteredArticles.length);
+        document.getElementById('pageInfo').textContent = `Page ${currentPage} sur ${totalPages} (${startItem}-${endItem})`;
+    }
+
+    function changePage(page) {
+        const totalPages = Math.ceil(filteredArticles.length / ARTICLES_PER_PAGE);
+        if (page < 1 || page > totalPages) return;
+        
+        currentPage = page;
+        displayArticles();
+        updateUrl();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ✅ 12. OUVERTURE ARTICLE
+    function openArticle(articleId) {
+        const article = allArticles.find(a => a.id === articleId);
+        
+        if (!article) {
+            console.error('❌ Article introuvable:', articleId);
+            return;
+        }
+        
+        // 📊 TRACKING: Incrémenter les vues
+        trackArticleView(articleId);
+        
+        // Navigation vers la page statique dans /articles/
+        const url = getArticleUrl(article);
+        window.location.href = url;
+    }
+
+    // ✅ 13. AUTOCOMPLÉTION RECHERCHE
+    function initAutocomplete() {
+        const headerInput = document.getElementById('headerSearchInput');
+        const resultsDiv = document.getElementById('headerSearchResults');
+        let searchTimeout;
+        
+        headerInput.addEventListener('input', function() {
+            clearTimeout(searchTimeout);
+            const query = this.value.toLowerCase().trim();
+            
+            if (query.length < 2) {
+                resultsDiv.classList.remove('show');
+                return;
+            }
+            
+            searchTimeout = setTimeout(() => {
+                const results = allArticles
+                    .filter(article => {
+                        return article.titre.toLowerCase().includes(query) ||
+                               article.extrait.toLowerCase().includes(query) ||
+                               article.auteur.toLowerCase().includes(query);
+                    })
+                    .slice(0, 5);
+                
+                if (results.length > 0) {
+                    resultsDiv.innerHTML = results.map(article => {
+                        const realViews = getArticleViews(article.id);
+                        
+                        return `
+                            <div class="search-result-item" onclick="openArticle('${article.id}')">
+                                <img src="${article.image}" alt="${article.titre}" class="search-result-thumb">
+                                <div class="search-result-info">
+                                    <div class="search-result-title">${highlightText(article.titre, query)}</div>
+                                    <div class="search-result-meta">
+                                        ${article.categorie} • ${article.auteur} • ${realViews} vues
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                    resultsDiv.classList.add('show');
+                } else {
+                    resultsDiv.innerHTML = `
+                        <div class="search-result-item" style="justify-content: center; color: var(--gray);">
+                            <i class="fas fa-search"></i>
+                            <span>Aucun résultat trouvé</span>
+                        </div>
+                    `;
+                    resultsDiv.classList.add('show');
+                }
+            }, 300);
+        });
+        
+        document.addEventListener('click', function(e) {
+            if (!headerInput.contains(e.target) && !resultsDiv.contains(e.target)) {
+                resultsDiv.classList.remove('show');
+            }
+        });
+    }
+
+    // ✅ 14. SCHEMA DYNAMIQUE (CORRIGÉ)
+    function updateArticlesSchema() {
+        const schemaScript = document.getElementById('articlesSchema');
+        
+        // ✅ VÉRIFICATION DE L'EXISTANCE DE L'ÉLÉMENT
+        if (!schemaScript) {
+            console.warn('⚠️ Élément articlesSchema non trouvé - création...');
+            const newScript = document.createElement('script');
+            newScript.type = 'application/ld+json';
+            newScript.id = 'articlesSchema';
+            document.head.appendChild(newScript);
+            return updateArticlesSchema(); // Rappeler la fonction
+        }
+        
+        const articlesToShow = filteredArticles.slice(0, 10);
+        
+        const articleSchema = {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "name": "Articles Récents - Camer Flash Infos",
+            "description": "Liste des articles d'actualité les plus récents du Cameroun",
+            "url": "https://camerflashinfos.com/articles.html",
+            "numberOfItems": filteredArticles.length,
+            "itemListOrder": "https://schema.org/ItemListOrderDescending",
+            "itemListElement": articlesToShow.map((article, index) => ({
+                "@type": "ListItem",
+                "position": index + 1,
+                "item": {
+                    "@type": "Article",
+                    "headline": article.titre,
+                    "description": article.extrait,
+                    "image": article.image,
+                    "datePublished": article.date,
+                    "author": {
+                        "@type": "Person",
+                        "name": article.auteur
+                    },
+                    "publisher": {
+                        "@type": "NewsMediaOrganization",
+                        "name": "Camer Flash Infos",
+                        "url": "https://camerflashinfos.com"
+                    }
+                }
+            }))
+        };
+        
+        schemaScript.textContent = JSON.stringify(articleSchema);
+    }
+
+    // ✅ 15. META DESCRIPTION DYNAMIQUE
+    function updateMetaDescription() {
+        const count = filteredArticles.length;
+        const category = currentFilters.category ? ` dans ${currentFilters.category}` : '';
+        const search = currentFilters.search ? ` pour "${currentFilters.search}"` : '';
+        
+        let description = `Découvrez ${count} articles d'actualité du Cameroun${category}${search}. `;
+        description += `Actualités politiques, économiques, sportives et sociales avec Camer Flash Infos.`;
+        
+        // Mettre à jour la meta description
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) {
+            metaDesc.setAttribute('content', description);
+        }
+        
+        // Mettre à jour le titre de la page
+        let title = `Camer Flash Infos - ${count} Articles`;
+        if (currentFilters.category) title += ` ${currentFilters.category}`;
+        if (currentFilters.search) title += ` - "${currentFilters.search}"`;
+        title += ` | Actualités Cameroun`;
+        
+        document.title = title;
+    }
+
+    // ✅ 16. FONCTIONS UTILITAIRES
+    function getSectionLabel(section) {
+        const labels = {
+            'hero': '🌟 Slider',
+            'a-la-une': '🔥 Carousel',
+            'featured': '⭐ Important',
+            'trending': '📈 Trending',
+            'videos': '🎥 Vidéos',
+            'societe': '👥 Société',
+            'events': '📅 Événements'
+        };
+        return labels[section] || section;
+    }
+
+    function showError(message) {
+        document.getElementById('articlesGrid').innerHTML = `
+            <div class="empty-state">
+                <i class="fas fa-exclamation-circle"></i>
+                <h3>Erreur de chargement</h3>
+                <p>${message}</p>
+                <button onclick="location.reload()" style="margin-top: 1rem; padding: 10px 20px; background: var(--primary); color: white; border: none; border-radius: 8px; cursor: pointer;">Réessayer</button>
+            </div>
+        `;
+    }
+
+    function highlightText(text, query) {
+        if (!query) return text;
+        const regex = new RegExp(`(${query})`, 'gi');
+        return text.replace(regex, '<strong style="color: var(--primary);">$1</strong>');
+    }
+
+    function goToSearch(searchTerm) {
+        document.getElementById('searchInput').value = searchTerm;
+        document.getElementById('headerSearchResults').classList.remove('show');
+        document.getElementById('headerSearchInput').value = '';
+        applyFilters();
+    }
+
+    // ✅ 17. STATISTIQUES
+    function exportArticleStats() {
+        const views = JSON.parse(localStorage.getItem('article_views') || '{}');
+        const stats = allArticles.map(article => ({
+            id: article.id,
+            titre: article.titre,
+            slug: article.slug || 'N/A',
+            vues: views[article.id] || 0,
+            likes: article.likes || 0,
+            categorie: article.categorie
+        })).sort((a, b) => b.vues - a.vues);
+        
+        console.table(stats.slice(0, 10));
+        return stats;
+    }
+
+    // ✅ 18. DÉBOUNDE POUR RECHERCHE
+    function debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+            const later = () => {
+                clearTimeout(timeout);
+                func(...args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+        };
+    }
+
+    // ✅ 19. INITIALISATION
+    document.addEventListener('DOMContentLoaded', function() {
+        // Événements des filtres
+        document.getElementById('filterType').addEventListener('change', applyFilters);
+        document.getElementById('filterCategory').addEventListener('change', applyFilters);
+        document.getElementById('filterSort').addEventListener('change', applyFilters);
+        document.getElementById('filterSection').addEventListener('change', applyFilters);
+        document.getElementById('searchInput').addEventListener('input', debounce(applyFilters, 500));
+        
+        // Recherche header
+        document.querySelector('.header-search-btn').addEventListener('click', function() {
+            const query = document.getElementById('headerSearchInput').value;
+            if (query) {
+                goToSearch(query);
+            }
+        });
+        
+        document.getElementById('headerSearchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const query = this.value;
+                if (query) {
+                    goToSearch(query);
+                }
+            }
+        });
+
+        // Gestion navigation navigateur
+        window.addEventListener('popstate', function() {
+            readUrlParams();
+            applyFilters();
+        });
+
+        // Chargement initial
+        loadArticles();
+        
+        console.log('✅ Page Articles Camer Flash Infos (Hostinger) initialisée');
+        window.exportArticleStats = exportArticleStats;
+    });
+</script>
+    <!-- Schema.org pour les articles (dynamique) -->
+<script type="application/ld+json" id="articlesSchema"></script>
+</body>
+</html>

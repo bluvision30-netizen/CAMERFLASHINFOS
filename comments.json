@@ -1,0 +1,30 @@
+{
+    "art_1763985265_9fadb3f537": [
+        {
+            "id": "com_1763985294_33278e6865",
+            "name": "FRANKY FOSSO",
+            "email": "mapages01@gmail.com",
+            "text": "bonjour",
+            "date": "2025-11-24T11:54:54+00:00",
+            "ip": "102.244.160.123"
+        },
+        {
+            "id": "com_1763985390_c586b0b730",
+            "name": "Trésor",
+            "email": "",
+            "text": "Formidable",
+            "date": "2025-11-24T11:56:30+00:00",
+            "ip": "102.244.160.123"
+        }
+    ],
+    "art_1768383692_4b00521ce8": [
+        {
+            "id": "com_1768562635_9e8f272c27",
+            "name": "Achille",
+            "email": "",
+            "text": "Je ne manquerai pas ce grand moment",
+            "date": "2026-01-16T11:23:55+00:00",
+            "ip": "129.0.80.206"
+        }
+    ]
+}

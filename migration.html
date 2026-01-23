@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Migration vers Supabase - CAMERFLASHINFOS</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .config-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .migration-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        button {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover:not(:disabled) {
+            background: #5a6268;
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-success:hover:not(:disabled) {
+            background: #218838;
+        }
+        
+        .progress-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e9ecef;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 12px;
+        }
+        
+        .log {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+        
+        .log-entry {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .log-entry:last-child {
+            border-bottom: none;
+        }
+        
+        .log-success {
+            color: #28a745;
+        }
+        
+        .log-error {
+            color: #dc3545;
+        }
+        
+        .log-info {
+            color: #17a2b8;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Migration vers Supabase</h1>
+        <p class="subtitle">CAMERFLASHINFOS - Transfert des données JSON vers Supabase</p>
+        
+        <div class="config-section">
+            <h3 style="margin-bottom: 20px; color: #333;">Configuration Supabase</h3>
+            <div class="form-group">
+                <label for="supabaseUrl">URL Supabase (Project URL)</label>
+                <input type="text" id="supabaseUrl" placeholder="https://votre-projet.supabase.co">
+                <small style="color: #666; font-size: 12px; margin-top: 5px; display: block;">
+                    📍 Trouvez cette URL dans Settings > API > Project URL
+                </small>
+            </div>
+            <div class="form-group">
+                <label for="supabaseKey">Clé Anonyme (anon/public key)</label>
+                <input type="password" id="supabaseKey" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...">
+                <small style="color: #666; font-size: 12px; margin-top: 5px; display: block;">
+                    🔑 Trouvez cette clé dans Settings > API > Project API keys > anon public
+                </small>
+            </div>
+        </div>
+        
+        <div class="migration-buttons">
+            <button class="btn-secondary" id="btnTest">
+                🔌 Tester la connexion
+            </button>
+            <button class="btn-primary" id="btnCategories">
+                📁 Migrer Catégories
+            </button>
+            <button class="btn-primary" id="btnArticles">
+                📰 Migrer Articles
+            </button>
+            <button class="btn-success" id="btnAll">
+                ⚡ Migration Complète
+            </button>
+        </div>
+        
+        <div class="progress-section" id="progressSection">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill">0%</div>
+            </div>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="categoriesCount">0</div>
+                    <div class="stat-label">Catégories</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="articlesCount">0</div>
+                    <div class="stat-label">Articles</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="errorsCount">0</div>
+                    <div class="stat-label">Erreurs</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="log" id="logContainer"></div>
+    </div>
+
+    <script>
+        let supabaseClient = null;
+        let categoriesMap = {};
+
+        function log(message, type = 'info') {
+            const logContainer = document.getElementById('logContainer');
+            const entry = document.createElement('div');
+            entry.className = `log-entry log-${type}`;
+            const timestamp = new Date().toLocaleTimeString();
+            entry.textContent = `[${timestamp}] ${message}`;
+            logContainer.appendChild(entry);
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+
+        function updateProgress(percent, categories, articles, errors) {
+            document.getElementById('progressSection').style.display = 'block';
+            const fill = document.getElementById('progressFill');
+            fill.style.width = percent + '%';
+            fill.textContent = percent + '%';
+            document.getElementById('categoriesCount').textContent = categories;
+            document.getElementById('articlesCount').textContent = articles;
+            document.getElementById('errorsCount').textContent = errors;
+        }
+
+        function initSupabase() {
+            const url = document.getElementById('supabaseUrl').value.trim();
+            const key = document.getElementById('supabaseKey').value.trim();
+            
+            if (!url || !key) {
+                log('❌ Veuillez remplir l\'URL et la clé Supabase', 'error');
+                return false;
+            }
+            
+            if (url.includes('/dashboard/')) {
+                log('❌ ERREUR: Vous avez utilisé l\'URL du dashboard!', 'error');
+                log('ℹ️ L\'URL correcte doit ressembler à: https://VOTRE-PROJET.supabase.co', 'info');
+                log('ℹ️ Allez dans Settings > API pour trouver votre "Project URL"', 'info');
+                return false;
+            }
+            
+            if (!url.includes('.supabase.co')) {
+                log('⚠️ ATTENTION: L\'URL ne semble pas être une URL Supabase valide', 'error');
+                log('ℹ️ Elle doit ressembler à: https://votre-projet.supabase.co', 'info');
+                return false;
+            }
+            
+            try {
+                supabaseClient = window.supabase.createClient(url, key);
+                log('✓ Client Supabase initialisé', 'success');
+                return true;
+            } catch (error) {
+                log(`❌ Erreur d'initialisation: ${error.message}`, 'error');
+                return false;
+            }
+        }
+
+        async function testConnection() {
+            if (!initSupabase()) return;
+            
+            log('🔍 Test de connexion en cours...', 'info');
+            
+            try {
+                const { data, error } = await supabaseClient
+                    .from('categories')
+                    .select('count');
+                
+                if (error) throw error;
+                
+                log('✅ Connexion réussie à Supabase!', 'success');
+                log(`📊 Base de données accessible`, 'success');
+            } catch (error) {
+                log(`❌ Erreur de connexion: ${error.message}`, 'error');
+            }
+        }
+
+        function slugify(text) {
+            return text
+                .toString()
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '');
+        }
+
+        // Fonction pour mapper les catégories
+        function mapCategory(categorieOriginal) {
+            const mapping = {
+                'société': 'societe',
+                'politique': 'politique',
+                'sports': 'sport',
+                'culture': 'culture',
+                'économie': 'economie',
+                'international': 'international',
+                'technologie': 'technologie'
+            };
+            
+            const normalized = categorieOriginal.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            return mapping[normalized] || 'societe';
+        }
+
+        async function migrateCategories() {
+            if (!initSupabase()) return;
+            
+            log('📁 Les catégories sont déjà dans Supabase (créées avec le SQL)', 'info');
+            
+            try {
+                const { data: cats, error } = await supabaseClient.from('categories').select('*');
+                if (error) throw error;
+                
+                cats.forEach(cat => categoriesMap[cat.slug] = cat.id);
+                log(`✅ ${cats.length} catégories chargées depuis Supabase`, 'success');
+                updateProgress(100, cats.length, 0, 0);
+            } catch (error) {
+                log(`❌ Erreur: ${error.message}`, 'error');
+            }
+        }
+
+        async function migrateArticles() {
+            if (!initSupabase()) return;
+            
+            log('📰 Début de la migration des articles...', 'info');
+            
+            try {
+                const response = await fetch('./articles.json');
+                if (!response.ok) throw new Error('Impossible de charger articles.json');
+                
+                const jsonData = await response.json();
+                
+                // Convertir l'objet en tableau
+                const articlesArray = Object.values(jsonData.articles || {});
+                
+                log(`📋 ${articlesArray.length} articles trouvés`, 'info');
+                
+                // Charger les catégories si nécessaire
+                if (Object.keys(categoriesMap).length === 0) {
+                    log('📁 Chargement des catégories...', 'info');
+                    const { data: cats } = await supabaseClient.from('categories').select('*');
+                    cats.forEach(cat => categoriesMap[cat.slug] = cat.id);
+                }
+                
+                let migrated = 0;
+                let errors = 0;
+                
+                for (let i = 0; i < articlesArray.length; i++) {
+                    const article = articlesArray[i];
+                    
+                    try {
+                        const categorySlug = mapCategory(article.categorie || 'Société');
+                        const categoryId = categoriesMap[categorySlug];
+                        
+                        if (!categoryId) {
+                            throw new Error(`Catégorie non trouvée: ${categorySlug}`);
+                        }
+                        
+                        const { data, error } = await supabaseClient
+                            .from('articles')
+                            .upsert({
+                                titre: article.titre,
+                                slug: article.slug || slugify(article.titre),
+                                contenu: article.contenu,
+                                description: article.extrait || article.description || article.contenu?.substring(0, 200),
+                                categorie_id: categoryId,
+                                image_url: article.image,
+                                auteur: article.auteur || 'Rédaction CAMERFLASHINFOS',
+                                statut: 'publie',
+                                featured: article.featured || false,
+                                vues: article.vues || 0,
+                                created_at: article.date || new Date().toISOString(),
+                                published_at: article.date || new Date().toISOString()
+                            }, { onConflict: 'slug' })
+                            .select()
+                            .single();
+                        
+                        if (error) throw error;
+                        
+                        migrated++;
+                        log(`✓ Article migré: ${article.titre}`, 'success');
+                        
+                    } catch (error) {
+                        errors++;
+                        log(`✗ Erreur pour ${article.titre}: ${error.message}`, 'error');
+                    }
+                    
+                    updateProgress(
+                        Math.round(((i + 1) / articlesArray.length) * 100),
+                        Object.keys(categoriesMap).length,
+                        migrated,
+                        errors
+                    );
+                }
+                
+                log(`✅ Migration des articles terminée: ${migrated}/${articlesArray.length}`, 'success');
+                
+            } catch (error) {
+                log(`❌ Erreur fatale: ${error.message}`, 'error');
+            }
+        }
+
+        async function migrateAll() {
+            log('🚀 Début de la migration complète...', 'info');
+            await migrateCategories();
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            await migrateArticles();
+            log('🎉 Migration complète terminée!', 'success');
+        }
+
+        document.getElementById('btnTest').addEventListener('click', testConnection);
+        document.getElementById('btnCategories').addEventListener('click', migrateCategories);
+        document.getElementById('btnArticles').addEventListener('click', migrateArticles);
+        document.getElementById('btnAll').addEventListener('click', migrateAll);
+
+        log('💡 Entrez vos identifiants Supabase et cliquez sur "Tester la connexion"', 'info');
+    </script>
+</body>
+</html>

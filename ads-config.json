@@ -1,0 +1,27 @@
+{
+    "sticky": {
+        "enabled": true,
+        "delaySeconds": 5,
+        "items": [
+            {
+                "id": 1764337812418.5586,
+                "type": "video",
+                "url": "https:\/\/res.cloudinary.com\/dkuciagop\/video\/upload\/v1764312726\/BANIERE_H_VIDEO_1_i07swg.mp4",
+                "link": "https:\/\/www.afrobizuniversal.com\/awards.html",
+                "autoplay": false
+            }
+        ]
+    },
+    "sidebar": {
+        "enabled": true,
+        "items": [
+            {
+                "id": 1764338058079,
+                "type": "image",
+                "url": "https:\/\/res.cloudinary.com\/dkuciagop\/image\/upload\/v1764281392\/hlmx2yk7p57ikhq0zczr.jpg",
+                "link": "https:\/\/www.afrobizuniversal.com\/",
+                "autoplay": false
+            }
+        ]
+    }
+}

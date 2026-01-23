@@ -1,0 +1,4774 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+   <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YREHG9H5QE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YREHG9H5QE');
+</script> 
+<!-- Supabase Client -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="api/supabase-config.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Camerflash Infos - Camer Flash Infos | Actualités Cameroun en Temps Réel</title>
+   <meta name="description" content="Camerflash Infos (Camer Flash Infos) - Votre site d'actualités camerounaises. Actualités, politique, sports en direct du Cameroun. Le média de référence Camerflash Infos.">
+   <meta name="keywords" content="camerflash infos, camer flash infos, camerflashinfos, actualités cameroun, news cameroun, cameroun actu, journal camerounais, infos cameroun">
+
+<!-- Balise importante pour les noms alternatifs -->
+<meta property="og:site_name" content="Camerflash Infos - Camer Flash Infos"> 
+   <meta name="keywords" content="camer flash infos, camerflashinfos, camerflash infos, actualités cameroun, news cameroun, informations cameroun, journal cameroun, cameroun news">
+    <meta name="author" content="Camer Flash Infos">
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+    
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://camerflashinfos.com/">
+    <meta property="og:title" content="CamerFlash Infos - Actualités du Cameroun en temps réel">
+    <meta property="og:description" content="Votre source d'information fiable au Cameroun. Actualités, politique, sports, économie et société.">
+    <meta property="og:image" content="https://camerflashinfos.com/images/og-image.jpg">
+    
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://camerflashinfos.com/">
+    <meta property="twitter:title" content="CamerFlash Infos - Actualités du Cameroun en temps réel">
+    <meta property="twitter:description" content="Votre source d'information fiable au Cameroun. Actualités, politique, sports, économie et société.">
+    <meta property="twitter:image" content="https://camerflashinfos.com/images/twitter-image.jpg">
+    
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://camerflashinfos.com/">
+    
+
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
+    
+
+    <!-- Schema.org structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Camerflash Infos",
+  "alternateName": ["Camer Flash Infos", "Camerflashinfos"],
+  "url": "https://camerflashinfos.com/",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://camerflashinfos.com/search?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+    
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #667eea;
+            --dark: #0f172a;
+            --gray: #64748b;
+            --light-gray: #f1f5f9;
+            --success: #22c55e;
+            --danger: #ef4444;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: #fff;
+        }
+        
+    
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+/* DANS index.html - REMPLACER TOUS LES STYLES .ad-* PAR : */
+
+.ad-sticky-bottom {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+    z-index: 9998;
+    animation: slideUp 0.5s ease-out;
+    width: 100%;
+}
+
+.ad-container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 6px 40px 6px 6px;
+    position: relative;
+}
+
+.ad-close {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.8);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    z-index: 10;
+}
+
+#stickyCarousel video,
+#stickyCarousel img {
+    width: 100% !important;
+    height: 80px !important;
+    object-fit: cover !important;
+    display: block !important;
+}
+
+#sidebarCarousel video,
+#sidebarCarousel img {
+    width: 100% !important;
+    height: 250px !important;
+    object-fit: cover !important;
+    display: block !important;
+}
+
+.ad-slides {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    width: 100%;
+}
+
+.ad-slide {
+    min-width: 100%;
+    flex-shrink: 0;
+}
+
+.ad-content {
+    display: block;
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .ad-container {
+        padding: 4px 35px 4px 4px;
+    }
+    
+    .ad-close {
+        width: 26px;
+        height: 26px;
+        right: 6px;
+    }
+    
+    #stickyCarousel video,
+    #stickyCarousel img {
+        height: 60px !important;
+    }
+    
+    #sidebarCarousel video,
+    #sidebarCarousel img {
+        height: 200px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    #stickyCarousel video,
+    #stickyCarousel img {
+        height: 50px !important;
+    }
+    
+    #sidebarCarousel video,
+    #sidebarCarousel img {
+        height: 180px !important;
+    }
+}
+        /* ========================================
+           🆕 NOUVEAU HERO SLIDER
+           ======================================== */
+        
+        .hero-section {
+            margin: 2rem 0;
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .hero-slider {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        .hero-slides-container {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .hero-slide {
+            position: relative;
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .hero-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .hero-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            color: white;
+            padding: 3rem;
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .hero-slide:hover .hero-content {
+            transform: translateY(-5px);
+        }
+        
+        .hero-category {
+            display: inline-block;
+            background: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+        
+        .hero-meta {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+        
+        .slider-nav {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+        
+        .slider-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .slider-btn:hover {
+            background: var(--primary);
+        }
+        
+        .slider-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+        
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .slider-dot.active {
+            background: white;
+            transform: scale(1.2);
+        }
+        
+        .hero-link {
+            display: block;
+            width: 100%;
+            height: 100%;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-section {
+                height: 350px;
+                border-radius: 8px;
+            }
+            
+            .hero-content {
+                padding: 1.5rem;
+            }
+            
+            .hero-title {
+                font-size: 1.25rem;
+            }
+            
+            .slider-dots {
+                bottom: 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-section {
+                height: 300px;
+            }
+            
+            .hero-content {
+                padding: 1rem;
+            }
+            
+            .hero-title {
+                font-size: 1.1rem;
+            }
+        }
+        
+        /* Section Title */
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin: 3rem 0 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--primary);
+            display: inline-block;
+        }
+        
+        /* Carousel */
+        .carousel-section {
+            margin: 2rem 0;
+            overflow: hidden;
+        }
+        
+        .carousel {
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            padding-bottom: 1rem;
+        }
+        
+        .carousel::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .carousel-card {
+            flex: 0 0 350px;
+            scroll-snap-align: start;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .carousel-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        
+        .carousel-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .carousel-card-content {
+            padding: 1.25rem;
+        }
+        
+        .carousel-card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        /* Grid Layout */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        /* Articles Grid */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .article-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        
+        .article-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .article-content {
+            padding: 1.25rem;
+        }
+        
+        .category-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.35rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+        
+        .article-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .article-excerpt {
+            color: var(--gray);
+            font-size: 0.875rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+        
+        .article-author {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .author-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .article-date {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) var(--light-gray);
+        }
+        
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .sidebar::-webkit-scrollbar-track {
+            background: var(--light-gray);
+            border-radius: 3px;
+        }
+        
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 3px;
+        }
+        
+        .sidebar-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.6s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .sidebar-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .trending-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--light-gray);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .trending-item:last-child {
+            border-bottom: none;
+        }
+        
+        .trending-item:hover {
+            background: var(--light-gray);
+            padding: 1rem;
+            margin: 0 -1rem;
+            border-radius: 8px;
+        }
+        
+        .trending-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            min-width: 30px;
+        }
+        
+        .trending-content h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            line-height: 1.4;
+        }
+        
+        .trending-stats {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+        
+        /* Featured Articles */
+        .featured-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid var(--light-gray);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .featured-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .featured-item:hover {
+            transform: translateX(5px);
+        }
+        
+        .featured-thumb {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        
+        .featured-content h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 0.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .featured-meta {
+            font-size: 0.75rem;
+            color: var(--gray);
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        /* Events - NOUVELLE STRUCTURE */
+        .events-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .event-card {
+            display: flex;
+            flex-direction: row;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            height: 150px;
+            max-height: 150px;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+        
+        .event-image-container {
+            flex: 0 0 140px;
+            width: 140px;
+            height: 150px;
+            overflow: hidden;
+        }
+        
+        .event-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .event-content {
+            flex: 1;
+            padding: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .event-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 0.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .event-date {
+            font-size: 0.75rem;
+            color: var(--primary);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .event-excerpt {
+            font-size: 0.75rem;
+            color: var(--gray);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        /* Categories Grid */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+        
+        .category-item {
+            background: var(--light-gray);
+            padding: 0.75rem;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .category-item:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .category-item i {
+            display: block;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .category-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .category-count {
+            font-size: 0.75rem;
+            opacity: 0.7;
+        }
+        
+        /* About Card */
+        .about-content {
+            text-align: center;
+        }
+        
+        .about-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+        }
+        
+        .about-content p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .about-stat {
+            text-align: center;
+        }
+        
+        .about-stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .about-stat-label {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+        
+
+        
+        /* Sections spécifiques */
+        .section-politique {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            padding: 3rem 0;
+            margin: 3rem 0;
+            color: white;
+        }
+        
+        .section-sports {
+            background: linear-gradient(135deg, #15803d, #22c55e);
+            padding: 3rem 0;
+            margin: 3rem 0;
+            color: white;
+        }
+        
+        .section-international {
+            background: linear-gradient(135deg, #7c2d12, #f97316);
+            padding: 3rem 0;
+            margin: 3rem 0;
+            color: white;
+        }
+        
+        .section-colored .section-title {
+            color: white;
+            border-color: rgba(255,255,255,0.3);
+        }
+        
+        .colored-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .colored-card:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-5px);
+        }
+        
+        .colored-card .article-title,
+        .colored-card .article-excerpt {
+            color: white;
+        }
+        
+        .colored-card .article-meta,
+        .colored-card .article-meta span {
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .colored-card .category-badge {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        /* Société redesign */
+        .societe-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+        
+        .societe-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.4s;
+            position: relative;
+        }
+        
+        .societe-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .societe-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #8b5cf6, #ec4899);
+        }
+        
+        .societe-image-wrapper {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .societe-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+        
+        .societe-card:hover .societe-image-wrapper img {
+            transform: scale(1.1);
+        }
+        
+        .societe-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.7));
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+        }
+        
+        .societe-tag {
+            background: #8b5cf6;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 4rem;
+            color: var(--gray);
+        }
+        
+        .loading i {
+            font-size: 3rem;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--gray);
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+                max-height: none;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 1.5rem;
+            }
+            
+            .sidebar-card {
+                margin-bottom: 0;
+            }
+            
+            .societe-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-section {
+                height: 350px;
+            }
+            
+            .hero-content {
+                padding: 1.5rem;
+            }
+            
+            .hero-title {
+                font-size: 1.25rem;
+            }
+            
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .carousel-card {
+                flex: 0 0 280px;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+      
+            
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .societe-grid {
+                gap: 1rem;
+            }
+        }
+        /* --- Sidebar vertical sur mobile --- */
+@media (max-width: 768px) {
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    overflow-x: visible !important; /* supprime le scroll horizontal */
+    overflow-y: visible !important;
+    gap: 1.5rem;
+  }
+
+  .sidebar-card {
+    min-width: 100% !important;
+    width: 100% !important;
+    flex-shrink: 1 !important;
+  }
+}
+
+        @media (max-width: 480px) {
+            .header-container {
+                padding: 0 15px;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero-section {
+                height: 300px;
+                border-radius: 8px;
+            }
+            
+            .hero-content {
+                padding: 1rem;
+            }
+            
+            .hero-title {
+                font-size: 1.1rem;
+            }
+            
+            .carousel-card {
+                flex: 0 0 250px;
+            }
+        }
+
+/* AJOUTER CES STYLES DANS LES FICHIERS EXISTANTS */
+
+/* Améliorations pour les vidéos */
+.video-container {
+    position: relative;
+    width: 100%;
+    height: 0;
+    padding-bottom: 56.25%; /* 16:9 aspect ratio */
+    margin: 2rem 0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Badge vidéo amélioré */
+.category-badge.video {
+    background: linear-gradient(135deg, #ff0000, #cc0000) !important;
+}
+
+/* Animation pour le bouton play */
+.article-card:hover .fa-play {
+    transform: scale(1.1);
+    transition: transform 0.3s ease;
+}
+
+/* Responsive pour mobile */
+@media (max-width: 768px) {
+    .video-container {
+        margin: 1rem 0;
+        border-radius: 8px;
+    }
+}
+/* ========================================
+   🎬 STYLES POUR VIDÉOS HD
+   ======================================== */
+
+/* Carte vidéo */
+.video-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.video-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+}
+
+/* Container miniature */
+.video-thumbnail {
+    position: relative;
+    overflow: hidden;
+    background: #000;
+}
+
+.video-thumbnail img {
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.video-card:hover .video-thumbnail img {
+    transform: scale(1.1);
+    filter: brightness(0.7);
+}
+
+/* Overlay vidéo */
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.video-card:hover .video-overlay {
+    opacity: 1;
+}
+
+/* Bouton play animé */
+.play-button {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(255, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(255, 0, 0, 0.4);
+    transition: all 0.3s ease;
+    animation: pulse-play 2s ease-in-out infinite;
+}
+
+.video-card:hover .play-button {
+    background: rgba(255, 0, 0, 1);
+    transform: scale(1.15);
+    animation: none;
+}
+
+.play-button i {
+    color: white;
+    font-size: 2rem;
+    margin-left: 6px;
+}
+
+@keyframes pulse-play {
+    0%, 100% { 
+        box-shadow: 0 4px 20px rgba(255, 0, 0, 0.4);
+        transform: scale(1);
+    }
+    50% { 
+        box-shadow: 0 4px 30px rgba(255, 0, 0, 0.6);
+        transform: scale(1.05);
+    }
+}
+
+/* Badge qualité (HD/SD) */
+.quality-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    z-index: 10;
+}
+
+/* Badge plateforme (YouTube) */
+.platform-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    z-index: 10;
+}
+
+.platform-badge.youtube {
+    background: rgba(255, 0, 0, 0.95);
+    color: white;
+}
+
+.platform-badge i {
+    font-size: 0.9rem;
+}
+
+/* Badge durée */
+.duration-badge {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(0, 0, 0, 0.85);
+    color: white;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Badge catégorie vidéo */
+.category-badge.video-badge {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+}
+
+/* Animation au chargement */
+@keyframes fadeInVideo {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.video-card {
+    animation: fadeInVideo 0.5s ease-out;
+}
+
+.video-card:nth-child(1) { animation-delay: 0.1s; }
+.video-card:nth-child(2) { animation-delay: 0.2s; }
+.video-card:nth-child(3) { animation-delay: 0.3s; }
+.video-card:nth-child(4) { animation-delay: 0.4s; }
+.video-card:nth-child(5) { animation-delay: 0.5s; }
+.video-card:nth-child(6) { animation-delay: 0.6s; }
+
+/* Effet shine sur hover */
+.video-thumbnail::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+    );
+    transition: left 0.5s ease;
+}
+
+.video-card:hover .video-thumbnail::before {
+    left: 100%;
+}
+
+/* Badge "NOUVEAU" pour vidéos récentes */
+.new-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.65rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+    animation: blink-new 2s ease-in-out infinite;
+}
+
+@keyframes blink-new {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* Responsive pour mobile */
+@media (max-width: 768px) {
+    .play-button {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .play-button i {
+        font-size: 1.5rem;
+    }
+    
+    .quality-badge,
+    .platform-badge,
+    .duration-badge {
+        font-size: 0.65rem;
+        padding: 4px 8px;
+    }
+}
+
+/* Effet de sélection */
+.video-card:active {
+    transform: translateY(-4px) scale(0.98);
+}
+
+/* Loading skeleton pour vidéos */
+.video-skeleton {
+    background: linear-gradient(
+        90deg,
+        #f0f0f0 0%,
+        #e0e0e0 50%,
+        #f0f0f0 100%
+    );
+    background-size: 200% 100%;
+    animation: loading-skeleton 1.5s ease-in-out infinite;
+}
+
+@keyframes loading-skeleton {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Compteur de vues animé */
+.video-card:hover .stat {
+    transform: translateY(-2px);
+    transition: transform 0.2s ease;
+}
+
+/* Badge "LIVE" pour vidéos en direct (optionnel) */
+.live-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #ef4444;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 10px rgba(239, 68, 68, 0.4);
+    animation: pulse-live 1.5s ease-in-out infinite;
+}
+
+.live-badge::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    animation: blink-live 1s ease-in-out infinite;
+}
+
+@keyframes pulse-live {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes blink-live {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* Tooltip pour infos vidéo */
+.video-info-tooltip {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    background: rgba(0, 0, 0, 0.95);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.video-card:hover .video-info-tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-15px);
+}
+
+.video-info-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: rgba(0, 0, 0, 0.95);
+}
+
+/* Container avec scroll horizontal */
+.videos-scroll-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 10px 0;
+}
+
+.videos-scroll-wrapper {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+    padding: 0 5px 20px 5px;
+}
+
+.videos-scroll-wrapper::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}
+
+/* Chaque carte vidéo */
+.videos-scroll-wrapper .video-card,
+.videos-scroll-wrapper .article-card {
+    flex: 0 0 380px; /* Largeur fixe */
+    min-width: 380px;
+    max-width: 380px;
+    scroll-snap-align: start;
+}
+
+/* Boutons de scroll */
+.scroll-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.scroll-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 2px solid var(--primary);
+    background: white;
+    color: var(--primary);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.scroll-btn:hover {
+    background: var(--primary);
+    color: white;
+    transform: scale(1.1);
+}
+
+.scroll-btn:active {
+    transform: scale(0.95);
+}
+
+.scroll-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: scale(1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .videos-scroll-wrapper .video-card,
+    .videos-scroll-wrapper .article-card {
+        flex: 0 0 320px;
+        min-width: 320px;
+        max-width: 320px;
+    }
+    
+    .scroll-buttons {
+        display: none; /* Masquer sur mobile, scroll tactile */
+    }
+}
+
+@media (max-width: 480px) {
+    .videos-scroll-wrapper .video-card,
+    .videos-scroll-wrapper .article-card {
+        flex: 0 0 280px;
+        min-width: 280px;
+        max-width: 280px;
+    }
+}
+
+/* Indicateur de scroll */
+.videos-scroll-container::before,
+.videos-scroll-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 20px;
+    width: 60px;
+    pointer-events: none;
+    z-index: 10;
+    transition: opacity 0.3s ease;
+}
+
+.videos-scroll-container::before {
+    left: 0;
+    background: linear-gradient(to right, rgba(255,255,255,1), rgba(255,255,255,0));
+    opacity: 0;
+}
+
+.videos-scroll-container::after {
+    right: 0;
+    background: linear-gradient(to left, rgba(255,255,255,1), rgba(255,255,255,0));
+}
+
+.videos-scroll-container.can-scroll-left::before {
+    opacity: 1;
+}
+
+.videos-scroll-container.can-scroll-right::after {
+    opacity: 1;
+}
+
+.section-populaires {
+  background: #fffaf5;
+}
+
+/* Correction des cartes populaires */
+/* Correction des cartes populaires */
+.article-card.populaire {
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: auto;
+    min-height: auto; /* ✅ Retirer la hauteur minimale fixe */
+    display: flex;
+    flex-direction: column;
+}
+
+.article-card.populaire:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.article-card.populaire .article-image {
+    height: 200px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.article-card.populaire .article-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.25rem; /* ✅ Ajouter padding si manquant */
+}
+
+.badge-populaire {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: linear-gradient(45deg, #ff5722, #ff9800);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    z-index: 2;
+    box-shadow: 0 2px 8px rgba(255, 87, 34, 0.4);
+}
+
+/* Cards horizontales sur mobile pour Articles Populaires */
+@media (max-width: 768px) {
+    .section-populaires .articles-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .section-populaires .article-card {
+        display: flex;
+        flex-direction: row;
+        height: auto;
+        max-height: 150px;
+    }
+    
+    .section-populaires .article-card > div:first-child {
+        flex: 0 0 140px;
+        width: 140px;
+        height: 150px;
+    }
+    
+    .section-populaires .article-card .article-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .section-populaires .article-card .article-content {
+        flex: 1;
+        padding: 0.75rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    
+    .section-populaires .article-card .article-title {
+        font-size: 0.9rem;
+        -webkit-line-clamp: 2;
+        margin-bottom: 0.5rem;
+    }
+    
+    .section-populaires .article-card .article-excerpt {
+        display: none; /* Masquer l'extrait sur mobile */
+    }
+    
+    .section-populaires .article-card .category-badge {
+        font-size: 0.7rem;
+        padding: 0.25rem 0.6rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .section-populaires .article-card .article-meta {
+        font-size: 0.75rem;
+        margin-top: auto;
+    }
+    
+    .section-populaires .article-card .author-avatar {
+        width: 24px;
+        height: 24px;
+        font-size: 0.7rem;
+    }
+    
+    .section-populaires .badge-populaire {
+        top: 5px;
+        left: 5px;
+        padding: 4px 8px;
+        font-size: 0.7rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-populaires .article-card {
+        max-height: 130px;
+    }
+    
+    .section-populaires .article-card > div:first-child {
+        flex: 0 0 120px;
+        width: 120px;
+        height: 130px;
+    }
+    
+    .section-populaires .article-card .article-content {
+        padding: 0.6rem;
+    }
+    
+    .section-populaires .article-card .article-title {
+        font-size: 0.85rem;
+        -webkit-line-clamp: 2;
+    }
+    
+    .section-populaires .article-card .article-stats {
+        gap: 0.5rem;
+    }
+}
+
+/* Styles pour les popups */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px;
+}
+
+.popup-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.popup-header {
+    display: flex;
+    justify-content: between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.popup-header h3 {
+    margin: 0;
+    color: var(--dark);
+    flex: 1;
+}
+
+.close-popup {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--gray);
+}
+
+.popup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.popup-form input,
+.popup-form textarea,
+.popup-form select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.popup-form textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.popup-btn {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+}
+
+.popup-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 0.9rem;
+}
+
+.required {
+    color: var(--danger);
+}
+.section-contact {
+  background: #f6f8fb;
+  text-align: center;
+}
+.contact-form {
+  max-width: 500px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.contact-form input,
+.contact-form textarea {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #0077ff;
+}
+.btn-main {
+  background: linear-gradient(90deg, #0077ff, #00bcd4);
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+.btn-main:hover {
+  transform: scale(1.05);
+  background: linear-gradient(90deg, #0056d2, #0097a7);
+}
+
+.section-cta {
+  background: linear-gradient(135deg, #001f3f, #003f7f);
+  color: #fff;
+  text-align: center;
+}
+.cta-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+.cta-card {
+  background: rgba(255,255,255,0.1);
+  padding: 2rem;
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  max-width: 400px;
+  flex: 1;
+}
+.btn-cta {
+  display: inline-block;
+  background: #ff9800;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  margin-top: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.btn-cta:hover {
+  background: #ffb74d;
+  transform: scale(1.08);
+}
+@media (max-width: 768px) {
+  .cta-container { flex-direction: column; }
+}
+
+.pagination {
+  text-align: center;
+  margin-top: 2rem;
+}
+.pagination button {
+  background: #e0e0e0;
+  border: none;
+  padding: 8px 14px;
+  margin: 0 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.pagination button:hover:not(:disabled) {
+  background: #0077ff;
+  color: #fff;
+  transform: scale(1.1);
+}
+.pagination button.active {
+  background: #0077ff;
+  color: #fff;
+}
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+     /* Top Bar avec info */
+        .top-bar {
+            background: var(--dark);
+            color: rgba(255,255,255,0.8);
+            padding: 8px 0;
+            font-size: 0.85rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .top-bar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .top-bar-left {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .top-bar-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .top-bar-item i {
+            color: var(--primary);
+        }
+        
+        .social-links-top {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .social-links-top a {
+            color: rgba(255,255,255,0.8);
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        
+        .social-links-top a:hover {
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        /* Main Header */
+        .main-header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        /* Logo amélioré */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* Modification du style pour la photo du logo */
+.logo-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+    flex-shrink: 0;
+}
+
+.logo-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Supprimer l'ancien style d'icône si nécessaire */
+.logo-icon i {
+    display: none;
+}
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            line-height: 1;
+        }
+        
+        .logo-subtitle {
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.7);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+       /* Search Bar centrale */
+        .header-search {
+            position: relative;
+            max-width: 600px;
+        }
+        
+        .search-wrapper {
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 14px 50px 14px 50px;
+            border: 2px solid rgba(255,255,255,0.15);
+            border-radius: 30px;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            color: white;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+        
+        .search-input::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            background: rgba(255,255,255,0.12);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255,255,255,0.5);
+            font-size: 1.1rem;
+        }
+        
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+        }
+        
+        .search-btn:hover {
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+        }
+        
+        /* Autocomplete moderne */
+        .search-results {
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-height: 400px;
+            overflow-y: auto;
+            display: none;
+            z-index: 1000;
+        }
+        
+        .search-results.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+        
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+ .mobile-search-result-item {
+    padding: 14px 18px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    cursor: pointer;
+    border-bottom: 1px solid var(--light-gray);
+    transition: all 0.2s;
+}     
+.mobile-search-result-item:hover {
+    background: var(--light-gray);
+}
+.mobile-search-result-item:last-child {
+    border-bottom: none;
+}
+
+.mobile-search-result-thumb {
+    width: 70px;
+    height: 70px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.mobile-search-result-info {
+    flex: 1;
+}
+
+.mobile-search-result-title {
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 4px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.mobile-search-result-meta {
+    font-size: 0.8rem;
+    color: var(--gray);
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.mobile-search-result-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    background: var(--primary);
+    color: white;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    .mobile-search-bar {
+        display: block;
+    }
+    
+    .header-search {
+        display: none !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .mobile-search-input {
+        padding: 12px 45px 12px 45px;
+        font-size: 0.9rem;
+    }
+    
+    .mobile-search-icon {
+        left: 15px;
+        font-size: 1rem;
+    }
+    
+    .mobile-search-btn {
+        width: 38px;
+        height: 38px;
+    }
+    
+    .mobile-search-result-thumb {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .mobile-search-result-title {
+        font-size: 0.9rem;
+    }
+    
+    .mobile-search-result-meta {
+        font-size: 0.75rem;
+    }
+}
+
+/* Overlay de fond pour fermer la recherche */
+.mobile-search-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0,0,0,0.5);
+    z-index: 998;
+    display: none;
+}
+
+.mobile-search-overlay.show {
+    display: block;
+}
+
+/* Animation du bouton de recherche */
+@keyframes pulse-search {
+    0%, 100% {
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+    }
+    50% {
+        box-shadow: 0 4px 20px rgba(37, 99, 235, 0.6);
+    }
+}
+
+.mobile-search-btn {
+    animation: pulse-search 2s ease-in-out infinite;
+}
+
+.mobile-search-input:focus ~ .mobile-search-btn {
+    animation: none;
+}
+        .search-result-item {
+            padding: 14px 18px;
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            cursor: pointer;
+            border-bottom: 1px solid var(--light-gray);
+            transition: all 0.2s;
+        }
+        
+        .search-result-item:hover {
+            background: var(--light-gray);
+        }
+        
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .search-result-thumb {
+            width: 70px;
+            height: 70px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        
+        .search-result-info {
+            flex: 1;
+        }
+        
+        .search-result-title {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 4px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        
+        .search-result-meta {
+            font-size: 0.8rem;
+            color: var(--gray);
+            display: flex;
+            gap: 12px;
+        }
+        
+        .search-result-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            background: var(--primary);
+            color: white;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        /* Header Actions */
+        .header-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        
+        .btn-articles {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+        
+        .btn-articles:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        .btn-admin {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+        
+        .btn-admin:hover {
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .mobile-menu-btn:hover {
+            background: rgba(255,255,255,0.15);
+        }
+        
+        /* Navigation secondaire */
+        .nav-bar {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 0;
+            list-style: none;
+        }
+        
+        .nav-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 20px;
+            color: rgba(23, 3, 78, 0.8);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .nav-menu li a:hover,
+        .nav-menu li a.active {
+            color: rgb(26, 6, 58);
+            background: rgba(255,255,255,0.08);
+        }
+        
+        .nav-menu li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        
+        .nav-menu li a:hover::after,
+        .nav-menu li a.active::after {
+            transform: scaleX(1);
+        }
+        
+        .breaking-news {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 18px;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            border-radius: 25px;
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 600;
+            animation: pulse 2s ease-in-out infinite;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .breaking-news:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 0 15px rgba(239, 68, 68, 0);
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+            }
+        }
+        
+        .breaking-news i {
+            animation: blink 1s ease-in-out infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        
+        /* Mobile Sidebar */
+        .mobile-sidebar {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 300px;
+            height: 100vh;
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            z-index: 2000;
+            transition: left 0.3s;
+            overflow-y: auto;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.3);
+        }
+        
+        .mobile-sidebar.show {
+            left: 0;
+        }
+        
+        .mobile-sidebar-header {
+            padding: 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .mobile-close {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        .mobile-nav {
+            padding: 20px;
+        }
+        
+        .mobile-nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .mobile-nav a:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+        
+        .mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0,0,0,0.5);
+            z-index: 1999;
+            display: none;
+        }
+        
+        .mobile-overlay.show {
+            display: block;
+        }
+        
+        /* Breaking News Popup */
+        .breaking-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0,0,0,0.8);
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .breaking-popup.show {
+            display: flex;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .breaking-popup-content {
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 20px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: slideUp 0.3s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .breaking-popup-header {
+            padding: 24px 30px;
+            border-bottom: 2px solid rgba(239, 68, 68, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(220, 38, 38, 0.1));
+        }
+        
+        .breaking-popup-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .breaking-popup-title i {
+            color: #ef4444;
+            animation: blink 1s ease-in-out infinite;
+        }
+        
+        .popup-close {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+        }
+        
+        .popup-close:hover {
+            background: #ef4444;
+            transform: rotate(90deg);
+        }
+        
+        .breaking-popup-body {
+            padding: 30px;
+        }
+        
+        .breaking-item {
+            background: rgba(255,255,255,0.05);
+            border-left: 4px solid #ef4444;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .breaking-item:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateX(5px);
+        }
+        
+        .breaking-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        
+        .breaking-badge {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .breaking-time {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
+        }
+        
+        .breaking-item-title {
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        .breaking-item-excerpt {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        
+        .breaking-item-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.6);
+        }
+        
+        .breaking-empty {
+            text-align: center;
+            padding: 60px 20px;
+            color: rgba(255,255,255,0.5);
+        }
+        
+        .breaking-empty i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+        
+
+/* Supprimer l'ancien style mobile search bar */
+.mobile-search-bar {
+    display: none;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+        
+    .mobile-search-wrapper {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.mobile-search-input {
+    width: 100%;
+    padding: 14px 50px 14px 50px;
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 30px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    color: white;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+    outline: none;
+}
+
+.mobile-search-input::placeholder {
+    color: rgba(255,255,255,0.5);
+}
+    
+.mobile-search-input:focus {
+    background: rgba(255,255,255,0.12);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+     
+
+
+.mobile-search-icon {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255,255,255,0.5);
+    font-size: 1.1rem;
+    pointer-events: none;
+}
+
+/* Bouton de recherche à droite */
+.mobile-search-btn {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+}
+
+/* Résultats de recherche mobile (identique PC) */
+.mobile-search-results {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    max-height: 400px;
+    overflow-y: auto;
+    display: none;
+    z-index: 1000;
+    animation: slideDown 0.3s ease;
+}
+    
+.mobile-search-results.show {
+    display: block;
+}
+
+.mobile-breaking-news {
+            display: none;
+            padding: 12px 20px;
+            background: rgba(255,255,255,0.05);
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .mobile-breaking-news .breaking-news {
+            width: 100%;
+            justify-content: center;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .header-container {
+                grid-template-columns: auto 1fr auto;
+            }
+            
+            .nav-menu {
+                gap: 0;
+            }
+            
+            .nav-menu li a {
+                padding: 14px 16px;
+                font-size: 0.85rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .top-bar {
+                display: none;
+            }
+            
+            .header-container {
+                grid-template-columns: auto 1fr auto;
+                gap: 1rem;
+            }
+            
+            .logo-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            
+            .logo-title {
+                font-size: 1.1rem;
+            }
+            
+            .logo-subtitle {
+                font-size: 0.65rem;
+            }
+            
+            .header-search {
+                display: none;
+            }
+            
+            .header-actions {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            
+            .nav-bar {
+                display: none;
+            }
+            
+            .mobile-search-bar {
+                display: block;
+            }
+            
+            .mobile-breaking-news {
+                display: block;
+            }
+        }
+        
+        /* Content demo */
+        .demo-content {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 20px;
+            text-align: center;
+            color: var(--gray);
+        }
+        
+        .demo-content h2 {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+/* Améliorations pour le popup À la Une */
+.breaking-popup-content {
+    max-width: 800px;
+    width: 95%;
+}
+
+.breaking-item {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-left: 4px solid #ef4444;
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+}
+
+.breaking-item:hover {
+    background: rgba(255,255,255,0.08);
+    transform: translateX(5px);
+}
+
+.breaking-item-title {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    line-height: 1.4;
+}
+
+.breaking-item-excerpt {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+}
+
+.breaking-badge {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.breaking-time {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.85rem;
+}
+
+.breaking-empty {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: rgba(255,255,255,0.7);
+}
+
+.breaking-empty i {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+
+    </style>
+</head>
+<body>
+
+   <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "https://camerflashinfos.com"
+      }]
+    }
+    </script>
+
+
+    <div class="top-bar">
+        <div class="top-bar-container">
+            <div class="top-bar-left">
+                <div class="top-bar-item">
+                    <i class="fas fa-calendar"></i>
+                    <span id="currentDate"></span>
+                </div>
+                <div class="top-bar-item">
+                    <i class="fas fa-newspaper"></i>
+                    <span id="articleCount">0 articles</span>
+                </div>
+            </div>
+            <div class="social-links-top">
+                <a href="https://web.facebook.com/camerflashinfos"><i class="fab fa-facebook"></i></a>
+                <a href="https://wa.me/237697691984" title="WhatsApp Camer Flash Infos"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.youtube.com/@CamerFlashInfos" title="YouTube Camer Flash Infos"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header avec optimisation sémantique -->
+    <header class="main-header" role="banner">
+        <div class="header-container">
+            <!-- Logo avec balises sémantiques -->
+           <!-- Logo avec photo au lieu d'icône -->
+<a href="https://camerflashinfos.com" class="logo" aria-label="CamerFlash Infos - Accueil">
+    <div class="logo-icon">
+        <img src="img/logo-camerflashinfos.jpg" alt="Logo CamerFlash Infos" width="50" height="50">
+    </div>
+    <div class="logo-text">
+        <div class="logo-title">CamerFlash Infos</div>
+        <div class="logo-subtitle">Actualités Cameroun</div>
+    </div>
+</a>
+
+            <!-- Search Bar avec aria-label -->
+            <div class="header-search">
+                <div class="search-wrapper">
+                    <i class="fas fa-search search-icon" aria-hidden="true"></i>
+                    <input 
+                        type="text" 
+                        id="headerSearchInput" 
+                        class="search-input"
+                        placeholder="Rechercher des articles, vidéos, actualités..."
+                        autocomplete="off"
+                        aria-label="Rechercher sur Camer Flash Infos"
+                    >
+                    <button class="search-btn" onclick="performSearch()" aria-label="Lancer la recherche">
+                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+                
+                <!-- Autocomplete Results -->
+                <div class="search-results" id="searchResults" role="listbox"></div>
+            </div>
+
+            <!-- Header Actions -->
+            <div class="header-actions">
+                <a href="articles.html" class="action-btn btn-articles">
+                    <i class="fas fa-th-large" aria-hidden="true"></i>
+                    <span>Tous les Articles</span>
+                </a>
+                <a href="admin-dashboard-xyz789.html" class="action-btn btn-admin">
+                    <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                    <span>Admin</span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button avec aria-label -->
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu mobile">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Navigation avec balise nav sémantique -->
+    <nav class="nav-bar" role="navigation" aria-label="Navigation principale">
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li><a href="index.html">
+                    <i class="fas fa-home" aria-hidden="true"></i>
+                    Accueil
+                </a></li>
+                <li><a href="articles.html?category=Politique">
+                    <i class="fas fa-landmark" aria-hidden="true"></i>
+                    Politique
+                </a></li>
+                <li><a href="articles.html?category=Sports">
+                    <i class="fas fa-futbol" aria-hidden="true"></i>
+                    Sports
+                </a></li>
+                <li><a href="articles.html?category=Économie">
+                    <i class="fas fa-chart-line" aria-hidden="true"></i>
+                    Économie
+                </a></li>
+                <li><a href="articles.html?category=Société">
+                    <i class="fas fa-users" aria-hidden="true"></i>
+                    Société
+                </a></li>
+                <li><a href="articles.html?category=International">
+                    <i class="fas fa-globe" aria-hidden="true"></i>
+                    International
+                </a></li>
+                <li><a href="articles.html?type=video">
+                    <i class="fas fa-video" aria-hidden="true"></i>
+                    Vidéos
+                </a></li>
+                <li><a href="a-propos.html">A Propos</a></li>
+                
+            </ul>
+            
+            <div class="breaking-news" onclick="openBreakingNews()" role="button" aria-label="Voir les dernières nouvelles">
+                <i class="fas fa-bolt" aria-hidden="true"></i>
+                <span>BREAKING NEWS</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-search-bar">
+    <div class="mobile-search-wrapper">
+        <i class="fas fa-search mobile-search-icon"></i>
+        <input 
+            type="text" 
+            id="mobileSearchInput" 
+            class="mobile-search-input"
+            placeholder="Rechercher des articles, vidéos, actualités..."
+            autocomplete="off"
+        >
+        <button class="mobile-search-btn" onclick="performMobileSearch()">
+            <i class="fas fa-arrow-right"></i>
+        </button>
+        
+        <!-- Résultats autocomplete mobile -->
+        <div class="mobile-search-results" id="mobileSearchResults"></div>
+    </div>
+</div>
+
+<!-- Overlay pour fermer la recherche mobile -->
+<div class="mobile-search-overlay" id="mobileSearchOverlay"></div>
+
+
+    <!-- Mobile Breaking News Button (Always Visible on Mobile) -->
+    <div class="mobile-breaking-news">
+        <div class="breaking-news" onclick="openBreakingNews()">
+            <i class="fas fa-bolt"></i>
+            <span>À LA UNE</span>
+        </div>
+    </div>
+
+    <!-- Mobile Sidebar -->
+    <div class="mobile-sidebar" id="mobileSidebar">
+        <div class="mobile-sidebar-header">
+            <a href="index.html" class="logo">
+               <div class="logo-icon">
+        <img src="img/logo-camerflashinfos.jpg" alt="Logo CamerFlash Infos" width="50" height="50">
+    </div>
+                <div class="logo-text">
+                    <div class="logo-title">CFI 237</div>
+                    <div class="logo-subtitle">Menu</div>
+                </div>
+            </a>
+            <button class="mobile-close" onclick="toggleMobileMenu()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="mobile-nav">
+            <a href="index.html">
+                <i class="fas fa-home"></i>
+                Accueil
+            </a>
+            <a href="articles.html">
+                <i class="fas fa-th-large"></i>
+                Tous les Articles
+            </a>
+            <a href="articles.html?category=Politique">
+                <i class="fas fa-landmark"></i>
+                Politique
+            </a>
+            <a href="articles.html?category=Sports">
+                <i class="fas fa-futbol"></i>
+                Sports
+            </a>
+            <a href="articles.html?category=Économie">
+                <i class="fas fa-chart-line"></i>
+                Économie
+            </a>
+            <a href="articles.html?category=Société">
+                <i class="fas fa-users"></i>
+                Société
+            </a>
+            <a href="articles.html?category=International">
+                <i class="fas fa-globe"></i>
+                International
+            </a>
+            <a href="articles.html?type=video">
+                <i class="fas fa-video"></i>
+                Vidéos
+            </a>
+            <a href="admin-dashboard-xyz789.html">
+                <i class="fas fa-shield-alt"></i>
+                Administration
+            </a>
+        </div>
+    </div>
+    
+    <div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+
+    <!-- Breaking News Popup -->
+    <div class="breaking-popup" id="breakingPopup">
+        <div class="breaking-popup-content">
+            <div class="breaking-popup-header">
+                <div class="breaking-popup-title">
+                    <i class="fas fa-bolt"></i>
+                    À la Une
+                </div>
+                <button class="popup-close" onclick="closeBreakingNews()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="breaking-popup-body" id="breakingContent">
+                <div class="loading">
+                    <i class="fas fa-spinner"></i>
+                    <p style="margin-top: 1rem; color: white;">Chargement...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Hero Slider -->
+    <div class="container">
+           <section class="hero-section">
+            <div class="hero-slider" id="heroSlider">
+                <div class="hero-slides-container" id="heroSlidesContainer">
+                    <!-- Les slides seront générés dynamiquement -->
+                </div>
+                <div class="slider-nav">
+                    <button class="slider-btn" onclick="prevSlide()">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="slider-btn" onclick="nextSlide()">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="slider-dots" id="sliderDots">
+                    <!-- Les dots seront générés dynamiquement -->
+                </div>
+            </div>
+        </section>
+
+        <!-- À la Une Carousel -->
+        <section class="carousel-section">
+            <h2 class="section-title">🔥 À la Une</h2>
+            <div class="carousel" id="carouselALaUne">
+                <div class="loading">
+                    <i class="fas fa-spinner"></i>
+                </div>
+            </div>
+        </section>
+
+<!-- Popup Publier Article -->
+<div id="publishPopup" class="popup-overlay">
+    <div class="popup-content">
+        <div class="popup-header">
+            <h3>📝 Publier votre Article</h3>
+            <button class="close-popup" onclick="closePopup('publishPopup')">&times;</button>
+        </div>
+        <form id="publishForm" class="popup-form">
+            <div class="form-group">
+                <label for="authorName">Votre nom complet <span class="required">*</span></label>
+                <input type="text" id="authorName" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="authorEmail">Votre email <span class="required">*</span></label>
+                <input type="email" id="authorEmail" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="articleTitle">Titre de l'article <span class="required">*</span></label>
+                <input type="text" id="articleTitle" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="articleCategory">Catégorie <span class="required">*</span></label>
+                <select id="articleCategory" required>
+                    <option value="">Choisir une catégorie</option>
+                    <option value="Politique">Politique</option>
+                    <option value="Économie">Économie</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Société">Société</option>
+                    <option value="Culture">Culture</option>
+                    <option value="Santé">Santé</option>
+                    <option value="Technologie">Technologie</option>
+                    <option value="International">International</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="articleContent">Contenu de l'article <span class="required">*</span></label>
+                <textarea id="articleContent" placeholder="Rédigez votre article ici..." required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="articleSources">Sources (optionnel)</label>
+                <textarea id="articleSources" placeholder="Indiquez vos sources si disponibles..."></textarea>
+            </div>
+            
+            <button type="submit" class="popup-btn">Envoyer pour publication</button>
+        </form>
+    </div>
+</div>
+
+<!-- Popup Rejoindre l'Équipe -->
+<div id="joinPopup" class="popup-overlay">
+    <div class="popup-content">
+        <div class="popup-header">
+            <h3>💼 Rejoindre notre Équipe</h3>
+            <button class="close-popup" onclick="closePopup('joinPopup')">&times;</button>
+        </div>
+        <form id="joinForm" class="popup-form">
+            <div class="form-group">
+                <label for="fullName">Nom complet <span class="required">*</span></label>
+                <input type="text" id="fullName" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="joinEmail">Email <span class="required">*</span></label>
+                <input type="email" id="joinEmail" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Numéro de téléphone <span class="required">*</span></label>
+                <input type="tel" id="phone" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="domain">Domaine d'expertise <span class="required">*</span></label>
+                <select id="domain" required>
+                    <option value="">Choisir votre domaine</option>
+                    <option value="Journalisme">Journalisme</option>
+                    <option value="Photographie">Photographie</option>
+                    <option value="Vidéographie">Vidéographie</option>
+                    <option value="Rédaction">Rédaction</option>
+                    <option value="Édition">Édition</option>
+                    <option value="Communication">Communication</option>
+                    <option value="Autre">Autre</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="experience">Expérience (années) <span class="required">*</span></label>
+                <select id="experience" required>
+                    <option value="">Sélectionner</option>
+                    <option value="0-1">0-1 an</option>
+                    <option value="1-3">1-3 ans</option>
+                    <option value="3-5">3-5 ans</option>
+                    <option value="5+">5+ ans</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="motivation">Lettre de motivation <span class="required">*</span></label>
+                <textarea id="motivation" placeholder="Pourquoi souhaitez-vous rejoindre notre équipe ?..." required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="portfolio">Lien portfolio/CV (optionnel)</label>
+                <input type="url" id="portfolio" placeholder="https://...">
+            </div>
+            
+            <button type="submit" class="popup-btn">Postuler maintenant</button>
+        </form>
+    </div>
+</div>
+<!-- Section Articles Populaires corrigée -->
+<section id="articlesPopulaires" class="section-populaires" style="margin: 3rem 0;">
+    <div class="container">
+        <h2 class="section-title">🔥 Articles Populaires</h2>
+        <div class="articles-grid" id="populairesGrid">
+            <div class="loading">
+                <i class="fas fa-spinner"></i>
+                <p>Chargement des articles populaires...</p>
+            </div>
+        </div>
+    </div>
+</section>
+        <!-- Main Content -->
+        <div class="content-grid">
+            <!-- Articles Grid -->
+            <div>
+                <h2 class="section-title">📰 Articles Récents</h2>
+                <div class="articles-grid" id="articlesGrid">
+                    <div class="loading">
+                        <i class="fas fa-spinner"></i>
+                        <p style="margin-top: 1rem;">Chargement des articles...</p>
+                    </div>
+                </div>
+                 <div class="pagination" id="pagination"></div>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+               <div class="sidebar-card ad-sidebar" id="sidebarAd" style="display: none;">
+    <div class="ad-label">Publicité</div>
+    <div class="ad-carousel" id="sidebarCarousel"></div>
+</div>
+
+                <!-- Trending -->
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">
+                        <i class="fas fa-fire" style="color: #ef4444;"></i>
+                        Trending
+                    </h3>
+                    <div id="trendingList">
+                        <div class="loading">
+                            <i class="fas fa-spinner"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- À ne pas manquer -->
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">
+                        <i class="fas fa-star" style="color: #f59e0b;"></i>
+                        À ne pas manquer
+                    </h3>
+                    <div id="featuredList">
+                        <div class="loading">
+                            <i class="fas fa-spinner"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Événements - NOUVELLE STRUCTURE -->
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">
+                        <i class="fas fa-calendar-alt" style="color: #8b5cf6;"></i>
+                        Événements à venir
+                    </h3>
+                    <div class="events-container" id="eventsList">
+                        <div class="loading">
+                            <i class="fas fa-spinner"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Catégories -->
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">
+                        <i class="fas fa-th-large" style="color: #06b6d4;"></i>
+                        Catégories
+                    </h3>
+                    <div class="categories-grid" id="categoriesGrid">
+                        <div class="loading">
+                            <i class="fas fa-spinner"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- À propos -->
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">
+                        <i class="fas fa-info-circle" style="color: var(--primary);"></i>
+                        À propos
+                    </h3>
+                    <div class="about-content">
+                        <div class="about-logo">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                        <p>Votre source d'information fiable au Cameroun. Suivez l'actualité en temps réel avec Abu Media Group.</p>
+                        <div class="about-stats">
+                            <div class="about-stat">
+                                <div class="about-stat-number" id="totalArticlesStat">0</div>
+                                <div class="about-stat-label">Articles</div>
+                            </div>
+                            <div class="about-stat">
+                                <div class="about-stat-number" id="totalViewsStat">0</div>
+                                <div class="about-stat-label">Vues</div>
+                            </div>
+                            <div class="about-stat">
+                                <div class="about-stat-number" id="totalCategoriesStat">8</div>
+                                <div class="about-stat-label">Catégories</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+      <!-- VidÃ©os Section -->
+<section style="margin: 3rem 0;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <h2 class="section-title">🎥 Vidéos</h2>
+        <div class="scroll-buttons">
+            <button class="scroll-btn scroll-left" onclick="scrollVideosLeft()">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="scroll-btn scroll-right" onclick="scrollVideosRight()">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+    
+    <div class="videos-scroll-container" id="videosScrollContainer">
+        <div class="videos-scroll-wrapper" id="videosGrid">
+            <div class="empty-state">
+                <i class="fas fa-video"></i>
+                <p>Aucune vidéo disponible pour le moment</p>
+            </div>
+        </div>
+    </div>
+</section>
+        <!-- Politique Section -->
+        <section class="section-politique section-colored">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-landmark"></i>
+                    Politique
+                </h2>
+                <div class="articles-grid" id="politiqueGrid">
+                    <div class="empty-state">
+                        <i class="fas fa-vote-yea"></i>
+                        <p style="color: rgba(255,255,255,0.8);">Aucun article politique disponible</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sports Section -->
+        <section class="section-sports section-colored">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-futbol"></i>
+                    Sports
+                </h2>
+                <div class="articles-grid" id="sportsGrid">
+                    <div class="empty-state">
+                        <i class="fas fa-trophy"></i>
+                        <p style="color: rgba(255,255,255,0.8);">Aucun article sportif disponible</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Société Section Redesigned -->
+        <section>
+            <h2 class="section-title">
+                <i class="fas fa-users"></i>
+                Société
+            </h2>
+            <div class="societe-grid" id="societeGrid">
+                <div class="empty-state">
+                    <i class="fas fa-user-friends"></i>
+                    <p>Aucun article de société disponible</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- International Section -->
+        <section class="section-international section-colored">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-globe-americas"></i>
+                    International
+                </h2>
+                <div class="articles-grid" id="internationalGrid">
+                    <div class="empty-state">
+                        <i class="fas fa-globe"></i>
+                        <p style="color: rgba(255,255,255,0.8);">Aucun article international disponible</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+<section id="ctaSection" class="section-cta" style="background: linear-gradient(135deg, #001f3f, #003f7f); color: #fff; text-align: center; padding: 3rem 0; margin: 3rem 0;">
+    <div class="container" style="max-width: 1400px; margin: 0 auto; padding: 0 20px;">
+        <div class="cta-container" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem;">
+            <div class="cta-card" style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 16px; backdrop-filter: blur(10px); max-width: 400px; flex: 1;">
+                <h3 style="margin-bottom: 1rem;">📰 Vous avez une histoire à partager ?</h3>
+                <a href="#" class="btn-cta" onclick="openPopup('publishPopup'); return false;" style="display: inline-block; background: #ff9800; color: #fff; padding: 12px 24px; border-radius: 8px; margin-top: 1rem; font-weight: bold; text-decoration: none; transition: all 0.3s ease;">Publiez votre Article</a>
+            </div>
+            <div class="cta-card" style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 16px; backdrop-filter: blur(10px); max-width: 400px; flex: 1;">
+                <h3 style="margin-bottom: 1rem;">💼 Passionné par le journalisme ?</h3>
+                <a href="#" class="btn-cta" onclick="openPopup('joinPopup'); return false;" style="display: inline-block; background: #ff9800; color: #fff; padding: 12px 24px; border-radius: 8px; margin-top: 1rem; font-weight: bold; text-decoration: none; transition: all 0.3s ease;">Rejoignez notre Équipe</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<div id="stickyAd" class="ad-sticky-bottom" style="display: none;">
+    <div class="ad-container">
+        <button class="ad-close" onclick="closeStickyAd()">✕</button>
+        <div class="ad-carousel" id="stickyCarousel"></div>
+    </div>
+</div>
+    <!-- Footer -->
+     <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Camer Flash Infos</h3>
+                    <p>Votre source d'information fiable au Cameroun. Suivez l'actualité en temps réel avec Camerflashinfos.</p>
+                    <div class="social-links" style="margin-top: 1rem;">
+                        <a href="https://web.facebook.com/camerflashinfos" aria-label="Facebook Camer Flash Infos"><i class="fab fa-facebook"></i></a>
+                       <a href="https://www.youtube.com/@CamerFlashInfos" aria-label="Youtube Camer Flash Infos"><i class="fab fa-youtube"></i></a>
+                        <a href="https://wa.me/237697691984" aria-label="WhatsApp Camer Flash Infos"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Navigation</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="articles.html">Actualités</a></li>
+                        <li><a href="articles.html?type=video">Vidéos</a></li>
+                        <li><a href="#societe">Société</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Catégories</h3>
+                    <ul class="footer-links">
+                        <li><a href="articles.html?category=Politique">Politique</a></li>
+                        <li><a href="articles.html?category=Économie">Économie</a></li>
+                        <li><a href="articles.html?category=Sports">Sports</a></li>
+                        <li><a href="articles.html?category=Culture">Culture</a></li>
+                        <li><a href="articles.html?category=International">International</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i> contact@camerflashinfos.com</li>
+                        <li><i class="fas fa-phone" aria-hidden="true"></i> +237 697691984</li>
+                        <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Douala, Cameroun</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 CamerFlash Infos. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+ <script>
+ // ========================================
+// 🎯 VARIABLES GLOBALES
+// ========================================
+let allArticles = [];
+let currentSlide = 0;
+let heroArticles = [];
+let slideInterval = null;
+let pageActuelle = 1;
+const ARTICLES_PAR_PAGE = 20;
+
+// ========================================
+// 📡 CHARGEMENT DES ARTICLES DEPUIS SUPABASE
+// ========================================
+async function loadArticles() {
+    try {
+        console.log('📄 Chargement des articles depuis Supabase...');
+        
+        // ✅ VÉRIFIER QUE SUPABASE EST CHARGÉ
+        if (typeof window.supabaseClient === 'undefined') {
+            throw new Error('❌ Supabase non chargé. Vérifiez que supabase-config.js est bien inclus.');
+        }
+        
+        // ✅ CHARGER LES ARTICLES AVEC LA RELATION CATEGORIES
+        const { data: articles, error } = await window.supabaseClient
+            .from('articles')
+            .select(`
+                *,
+                categories (
+                    id,
+                    nom,
+                    slug
+                )
+            `)
+            .eq('statut', 'publie')
+            .order('created_at', { ascending: false });
+        
+        if (error) {
+            console.error('❌ Erreur Supabase:', error);
+            throw error;
+        }
+        
+        if (!articles || articles.length === 0) {
+            console.warn('⚠️ Aucun article trouvé dans Supabase');
+            allArticles = [];
+            showError('Aucun article publié disponible');
+            return;
+        }
+        
+        // ✅ TRANSFORMER LES DONNÉES SUPABASE AU FORMAT ATTENDU
+        allArticles = articles.map(article => ({
+            id: article.id,
+            titre: article.titre,
+            slug: article.slug,
+            extrait: article.description || (article.contenu?.substring(0, 150) + '...'),
+            image: article.image_url || 'img/default.jpg',
+            categorie: article.categories?.nom || 'Non catégorisé',
+            categorieSlug: article.categories?.slug || '',
+            auteur: article.auteur || 'Rédaction',
+            date: article.created_at,
+            vues: article.vues || 0,
+            likes: article.likes || 0,
+            contentType: article.type_contenu || 'article',
+            video_url: article.video_url,
+            sections: article.sections || [],
+            contenu: article.contenu,
+            featured: article.featured || false
+        }));
+        
+        console.log('✅ Articles chargés depuis Supabase:', allArticles.length);
+        console.log('📊 Sections disponibles:', [...new Set(allArticles.flatMap(a => a.sections))]);
+        
+        // Afficher toutes les sections
+        displayNewHeroSlider();
+        displayCarousel();
+        displayArticlesPaginated(1);
+        displayArticlesPopulaires();
+        displayTrending();
+        displayVideos();
+        displaySociete();
+        displayFeatured();
+        displayEvents();
+        displayCategories();
+        displayPolitique();
+        displaySports();
+        displayInternational();
+        updateAboutStats();
+        updateArticleCount();
+        
+    } catch (error) {
+        console.error('❌ Erreur chargement:', error);
+        showError('Erreur lors du chargement des articles');
+    }
+}
+
+// ========================================
+// 🆕 NOUVEAU HERO SLIDER
+// ========================================
+function displayNewHeroSlider() {
+    // Filtrer les articles pour le hero (avec fallback)
+    heroArticles = allArticles.filter(a => a.sections.includes('hero'));
+    
+    if (heroArticles.length === 0) {
+        console.log('⚠️ Pas d\'articles "hero", utilisation des articles "a-la-une"');
+        heroArticles = allArticles.filter(a => a.sections.includes('a-la-une')).slice(0, 5);
+    }
+    
+    if (heroArticles.length === 0) {
+        console.log('⚠️ Pas d\'articles "a-la-une", utilisation des 5 plus récents');
+        heroArticles = allArticles.slice(0, 5);
+    }
+
+    const slidesContainer = document.getElementById('heroSlidesContainer');
+    const dotsContainer = document.getElementById('sliderDots');
+
+    if (!slidesContainer || !dotsContainer) {
+        console.error('❌ Conteneurs Hero Slider non trouvés');
+        return;
+    }
+
+    if (heroArticles.length === 0) {
+        slidesContainer.innerHTML = `
+            <div class="hero-slide">
+                <div style="background: linear-gradient(135deg, var(--primary), var(--secondary)); width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: white;">
+                    <div style="text-align: center;">
+                        <i class="fas fa-newspaper" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <h2 style="font-size: 1.5rem;">Aucun article disponible</h2>
+                        <p>Revenez plus tard pour les dernières actualités</p>
+                    </div>
+                </div>
+            </div>
+        `;
+        dotsContainer.innerHTML = '';
+        return;
+    }
+
+    // Générer les slides
+    slidesContainer.innerHTML = heroArticles.map((article, index) => {
+        const url = getArticleUrl(article);
+        return `
+            <div class="hero-slide">
+                <a href="${url}" class="hero-link" data-article-id="${article.id}">
+                    <img src="${article.image}" 
+                         alt="${article.titre}" 
+                         loading="${index === 0 ? 'eager' : 'lazy'}">
+                    
+                    <div class="hero-content">
+                        <span class="hero-category">${article.categorie}</span>
+                        <h2 class="hero-title">${article.titre}</h2>
+                        <div class="hero-meta">
+                            <span><i class="fas fa-user"></i> ${article.auteur}</span>
+                            <span><i class="fas fa-clock"></i> ${formatDate(article.date)}</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        `;
+    }).join('');
+
+    // Générer les dots
+    dotsContainer.innerHTML = heroArticles.map((_, index) => `
+        <button class="slider-dot ${index === 0 ? 'active' : ''}" onclick="goToSlide(${index})"></button>
+    `).join('');
+
+    // Réinitialiser et démarrer l'auto-slide
+    currentSlide = 0;
+    startAutoSlide();
+}
+
+// ========================================
+// 📰 CAROUSEL À LA UNE
+// ========================================
+function displayCarousel() {
+    let carousel = allArticles.filter(a => a.sections.includes('a-la-une'));
+    
+    if (carousel.length === 0) {
+        console.log('⚠️ Pas d\'articles "a-la-une", utilisation des plus récents');
+        carousel = allArticles.slice(0, 8);
+    }
+    
+    carousel = carousel.slice(0, 8);
+    
+    const container = document.getElementById('carouselALaUne');
+    if (!container) return;
+    
+    if (carousel.length === 0) {
+        container.innerHTML = '<p style="color: var(--gray);">Aucun article en carousel</p>';
+        return;
+    }
+    
+    container.innerHTML = carousel.map(article => `
+        <div class="carousel-card" onclick="openArticle('${article.id}')">
+            <img src="${article.image}" alt="${article.titre}" loading="lazy">
+            <div class="carousel-card-content">
+                <span class="category-badge">${article.categorie}</span>
+                <h3 class="carousel-card-title">${article.titre}</h3>
+                <div class="article-meta">
+                    <div class="article-author">
+                        <div class="author-avatar">${getInitial(article.auteur)}</div>
+                        <span>${article.auteur}</span>
+                    </div>
+                    <div class="article-stats">
+                        <span><i class="fas fa-eye"></i> ${article.vues}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ========================================
+// 📄 ARTICLES PAGINÉS (SECTION MAIN)
+// ========================================
+function displayArticlesPaginated(page = 1) {
+    let mainArticles = allArticles.filter(a => a.sections.includes('main'));
+    
+    if (mainArticles.length === 0) {
+        console.log('⚠️ Pas d\'articles "main", utilisation de tous les articles');
+        mainArticles = allArticles;
+    }
+    
+    const totalPages = Math.ceil(mainArticles.length / ARTICLES_PAR_PAGE);
+    const startIndex = (page - 1) * ARTICLES_PAR_PAGE;
+    const endIndex = startIndex + ARTICLES_PAR_PAGE;
+    const pageArticles = mainArticles.slice(startIndex, endIndex);
+    
+    const grid = document.getElementById('articlesGrid');
+    if (!grid) return;
+    
+    if (pageArticles.length === 0) {
+        grid.innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i><p>Aucun article disponible</p></div>';
+        return;
+    }
+    
+    grid.innerHTML = pageArticles.map(article => `
+        <article class="article-card" onclick="openArticle('${article.id}')">
+            <img src="${article.image}" alt="${article.titre}" class="article-image" loading="lazy">
+            <div class="article-content">
+                <span class="category-badge">${article.categorie}</span>
+                <h3 class="article-title">${article.titre}</h3>
+                <p class="article-excerpt">${article.extrait}</p>
+                <div class="article-meta">
+                    <div class="article-author">
+                        <div class="author-avatar">${getInitial(article.auteur)}</div>
+                        <span>${article.auteur}</span>
+                    </div>
+                    <div class="article-stats">
+                        <span><i class="fas fa-eye"></i> ${article.vues}</span>
+                        <span><i class="fas fa-clock"></i> ${formatDate(article.date)}</span>
+                    </div>
+                </div>
+            </div>
+        </article>
+    `).join('');
+    
+    updatePagination(page, totalPages);
+}
+
+// ========================================
+// 🔥 ARTICLES POPULAIRES
+// ========================================
+function displayArticlesPopulaires() {
+    const populaires = [...allArticles]
+        .sort((a, b) => {
+            const scoreA = (a.vues || 0) + (a.likes || 0) * 2;
+            const scoreB = (b.vues || 0) + (b.likes || 0) * 2;
+            return scoreB - scoreA;
+        })
+        .slice(0, 6);
+    
+    const grid = document.getElementById('populairesGrid');
+    if (!grid) return;
+    
+    if (populaires.length === 0) {
+        grid.innerHTML = '<div class="empty-state"><i class="fas fa-fire"></i><p>Aucun article populaire</p></div>';
+        return;
+    }
+    
+    grid.innerHTML = populaires.map((article, index) => `
+        <article class="article-card" onclick="openArticle('${article.id}')" data-article-id="${article.id}">
+            <div style="position: relative;">
+                <img src="${article.image}" alt="${article.titre}" class="article-image" loading="lazy">
+                <span class="badge-populaire">#${index + 1} ${getPopularityLabel(article.vues)}</span>
+            </div>
+            <div class="article-content">
+                <span class="category-badge">${article.categorie}</span>
+                <h3 class="article-title">${article.titre}</h3>
+                <p class="article-excerpt">${article.extrait}</p>
+                <div class="article-meta">
+                    <div class="article-author">
+                        <div class="author-avatar">${getInitial(article.auteur)}</div>
+                        <span>${article.auteur}</span>
+                    </div>
+                    <div class="article-stats">
+                        <span class="stat"><i class="fas fa-eye"></i> ${article.vues}</span>
+                        <span class="stat"><i class="fas fa-heart"></i> ${article.likes}</span>
+                    </div>
+                </div>
+            </div>
+        </article>
+    `).join('');
+}
+
+// ========================================
+// 📈 TRENDING
+// ========================================
+function displayTrending() {
+    let trending = allArticles.filter(a => a.sections.includes('trending'));
+    
+    if (trending.length === 0) {
+        trending = [...allArticles]
+            .sort((a, b) => {
+                const scoreA = (a.vues || 0) + (a.likes || 0) * 2;
+                const scoreB = (b.vues || 0) + (b.likes || 0) * 2;
+                return scoreB - scoreA;
+            })
+            .slice(0, 5);
+    }
+    
+    const container = document.getElementById('trendingList');
+    if (!container) return;
+    
+    if (trending.length === 0) {
+        container.innerHTML = '<p style="color: var(--gray); font-size: 0.9rem;">Aucun article trending</p>';
+        return;
+    }
+    
+    container.innerHTML = trending.map((article, index) => `
+        <div class="trending-item" onclick="openArticle('${article.id}')">
+            <div class="trending-number">${index + 1}</div>
+            <div class="trending-content">
+                <h4>${article.titre}</h4>
+                <div class="trending-stats">
+                    <span><i class="fas fa-eye"></i> ${article.vues} vues</span>
+                    <span><i class="fas fa-clock"></i> ${formatDate(article.date)}</span>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ========================================
+// 🎥 VIDÉOS
+// ========================================
+function displayVideos() {
+    let videos = allArticles.filter(a => a.contentType === 'video' || a.sections.includes('videos'));
+    
+    if (videos.length === 0) {
+        console.log('⚠️ Aucune vidéo trouvée');
+    }
+    
+    videos = videos.slice(0, 6);
+    
+    const grid = document.getElementById('videosGrid');
+    if (!grid) return;
+    
+    if (videos.length === 0) {
+        grid.innerHTML = `
+            <div class="empty-state">
+                <i class="fas fa-video"></i>
+                <p>Aucune vidéo disponible pour le moment</p>
+            </div>
+        `;
+        return;
+    }
+    
+    grid.innerHTML = videos.map(article => {
+        const isVideo = article.contentType === 'video' || article.video_url;
+        return `
+            <article class="article-card video-card" onclick="openArticle('${article.id}')">
+                <div class="video-thumbnail">
+                    <img src="${article.image}" alt="${article.titre}" class="article-image" loading="lazy">
+                    <div class="video-overlay">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    ${isVideo ? `
+                        <div class="platform-badge youtube">
+                            <i class="fab fa-youtube"></i> YouTube
+                        </div>
+                    ` : ''}
+                    <div class="duration-badge">
+                        <i class="fas fa-play-circle"></i> VIDÉO
+                    </div>
+                </div>
+                <div class="article-content">
+                    <span class="category-badge video-badge">
+                        🎥 ${article.categorie}
+                    </span>
+                    <h3 class="article-title">${article.titre}</h3>
+                    <p class="article-excerpt">${article.extrait}</p>
+                    <div class="article-meta">
+                        <div class="article-author">
+                            <div class="author-avatar">${getInitial(article.auteur)}</div>
+                            <span>${article.auteur}</span>
+                        </div>
+                        <div class="article-date">
+                            <i class="fas fa-clock"></i>
+                            ${formatDate(article.date)}
+                        </div>
+                    </div>
+                </div>
+            </article>
+        `;
+    }).join('');
+}
+
+// ========================================
+// 👥 SOCIÉTÉ
+// ========================================
+function displaySociete() {
+    let societe = allArticles.filter(a => a.sections.includes('societe'));
+    
+    if (societe.length === 0) {
+        console.log('⚠️ Pas d\'articles "societe", filtrage par catégorie');
+        societe = allArticles.filter(a => a.categorieSlug === 'societe');
+    }
+    
+    societe = societe.slice(0, 6);
+    
+    const grid = document.getElementById('societeGrid');
+    if (!grid) return;
+    
+    if (societe.length === 0) {
+        grid.innerHTML = '<div class="empty-state"><i class="fas fa-users"></i><p>Aucun article de société disponible</p></div>';
+        return;
+    }
+    
+    grid.innerHTML = societe.map(article => `
+        <article class="societe-card" onclick="openArticle('${article.id}')">
+            <div class="societe-image-wrapper">
+                <img src="${article.image}" alt="${article.titre}" loading="lazy">
+                <div class="societe-overlay">
+                    <span class="societe-tag">
+                        <i class="fas fa-users"></i> Société
+                    </span>
+                </div>
+            </div>
+            <div class="article-content">
+                <h3 class="article-title">${article.titre}</h3>
+                <p class="article-excerpt">${article.extrait}</p>
+                <div class="article-meta">
+                    <div class="article-author">
+                        <div class="author-avatar">${getInitial(article.auteur)}</div>
+                        <span>${article.auteur}</span>
+                    </div>
+                    <div class="article-date">
+                        <i class="fas fa-clock"></i>
+                        ${formatDate(article.date)}
+                    </div>
+                </div>
+            </div>
+        </article>
+    `).join('');
+}
+
+// ========================================
+// ⚽ SPORTS
+// ========================================
+function displaySports() {
+    let sports = allArticles.filter(a => a.sections.includes('sports'));
+    
+    if (sports.length === 0) {
+        console.log('⚠️ Pas d\'articles "sports", filtrage par catégorie');
+        sports = allArticles.filter(a => a.categorieSlug === 'sport');
+    }
+    
+    sports = sports.slice(0, 6);
+    
+    const grid = document.getElementById('sportsGrid');
+    if (!grid) return;
+    
+    if (sports.length === 0) {
+        grid.innerHTML = '<div class="empty-state"><i class="fas fa-trophy"></i><p style="color: rgba(255,255,255,0.8);">Aucun article sportif</p></div>';
+        return;
+    }
+    
+    grid.innerHTML = sports.map(article => createColoredCard(article)).join('');
+}
+
+// ========================================
+// 🏛️ POLITIQUE
+// ========================================
+function displayPolitique() {
+    let politique = allArticles.filter(a => a.sections.includes('politique'));
+    
+    if (politique.length === 0) {
+        console.log('⚠️ Pas d\'articles "politique", filtrage par catégorie');
+        politique = allArticles.filter(a => a.categorieSlug === 'politique');
+    }
+    
+    politique = politique.slice(0, 6);
+    
+    const grid = document.getElementById('politiqueGrid');
+    if (!grid) return;
+    
+    if (politique.length === 0) {
+        grid.innerHTML = '<div class="empty-state"><i class="fas fa-vote-yea"></i><p style="color: rgba(255,255,255,0.8);">Aucun article politique</p></div>';
+        return;
+    }
+    
+    grid.innerHTML = politique.map(article => createColoredCard(article)).join('');
+}
+
+// ========================================
+// 🌍 INTERNATIONAL
+// ========================================
+function displayInternational() {
+    let international = allArticles.filter(a => a.sections.includes('international'));
+    
+    if (international.length === 0) {
+        console.log('⚠️ Pas d\'articles "international", filtrage par catégorie');
+        international = allArticles.filter(a => a.categorieSlug === 'international');
+    }
+    
+    international = international.slice(0, 6);
+    
+    const grid = document.getElementById('internationalGrid');
+    if (!grid) return;
+    
+    if (international.length === 0) {
+        grid.innerHTML = '<div class="empty-state"><i class="fas fa-globe"></i><p style="color: rgba(255,255,255,0.8);">Aucun article international</p></div>';
+        return;
+    }
+    
+    grid.innerHTML = international.map(article => createColoredCard(article)).join('');
+}
+
+// ========================================
+// ⭐ FEATURED / EVENTS
+// ========================================
+function displayFeatured() {
+    let featured = allArticles.filter(a => a.featured || a.sections.includes('featured'));
+    
+    if (featured.length === 0) {
+        featured = allArticles.slice(0, 5);
+    }
+    
+    featured = featured.slice(0, 5);
+    
+    const container = document.getElementById('featuredList');
+    if (!container) return;
+    
+    if (featured.length === 0) {
+        container.innerHTML = '<p style="color: var(--gray); font-size: 0.9rem;">Aucun article vedette</p>';
+        return;
+    }
+    
+    container.innerHTML = featured.map(article => `
+        <div class="featured-item" onclick="openArticle('${article.id}')">
+            <img src="${article.image}" alt="${article.titre}" class="featured-thumb" loading="lazy">
+            <div class="featured-content">
+                <h4>${article.titre}</h4>
+                <div class="featured-meta">
+                    <span><i class="fas fa-clock"></i> ${formatDate(article.date)}</span>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function displayEvents() {
+    let events = allArticles.filter(a => a.sections.includes('events'));
+    
+    if (events.length === 0) {
+        events = allArticles.slice(0, 4);
+    }
+    
+    events = events.slice(0, 4);
+    
+    const container = document.getElementById('eventsList');
+    if (!container) return;
+    
+    if (events.length === 0) {
+        container.innerHTML = '<p style="color: var(--gray); font-size: 0.9rem;">Aucun événement à venir</p>';
+        return;
+    }
+    
+    container.innerHTML = events.map(article => `
+        <div class="event-card" onclick="openArticle('${article.id}')">
+            <div class="event-image-container">
+                <img src="${article.image}" alt="${article.titre}" class="event-image" loading="lazy">
+            </div>
+            <div class="event-content">
+                <h4 class="event-title">${article.titre}</h4>
+                <p class="event-excerpt">${article.extrait}</p>
+                <div class="event-date">
+                    <i class="fas fa-calendar"></i>
+                    ${formatDate(article.date)}
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ========================================
+// 🏷️ CATÉGORIES
+// ========================================
+function displayCategories() {
+    const categories = {
+        'Politique': { icon: 'fa-landmark', color: '#3b82f6' },
+        'Économie': { icon: 'fa-chart-line', color: '#10b981' },
+        'Sports': { icon: 'fa-futbol', color: '#22c55e' },
+        'Société': { icon: 'fa-users', color: '#8b5cf6' },
+        'Culture': { icon: 'fa-palette', color: '#ec4899' },
+        'Santé': { icon: 'fa-heartbeat', color: '#ef4444' },
+        'Technologie': { icon: 'fa-laptop-code', color: '#06b6d4' },
+        'International': { icon: 'fa-globe', color: '#f97316' }
+    };
+    
+    const container = document.getElementById('categoriesGrid');
+    if (!container) return;
+    
+    const categoryCounts = {};
+    allArticles.forEach(article => {
+        categoryCounts[article.categorie] = (categoryCounts[article.categorie] || 0) + 1;
+    });
+    
+    container.innerHTML = Object.entries(categories).map(([name, data]) => `
+        <div class="category-item" onclick="filterByCategory('${name}')" style="border-color: ${data.color};">
+            <i class="fas ${data.icon}" style="color: ${data.color};"></i>
+            <div class="category-name">${name}</div>
+            <div class="category-count">${categoryCounts[name] || 0} articles</div>
+        </div>
+    `).join('');
+}
+
+// ========================================
+// 🛠️ FONCTIONS UTILITAIRES
+// ========================================
+function createColoredCard(article) {
+    return `
+        <article class="article-card colored-card" onclick="openArticle('${article.id}')">
+            <img src="${article.image}" alt="${article.titre}" class="article-image" loading="lazy">
+            <div class="article-content">
+                <span class="category-badge">${article.categorie}</span>
+                <h3 class="article-title">${article.titre}</h3>
+                <p class="article-excerpt">${article.extrait}</p>
+                <div class="article-meta">
+                    <div class="article-author">
+                        <div class="author-avatar">${getInitial(article.auteur)}</div>
+                        <span>${article.auteur}</span>
+                    </div>
+                    <div class="article-date">
+                        <i class="fas fa-clock"></i>
+                        ${formatDate(article.date)}
+                    </div>
+                </div>
+            </div>
+        </article>
+    `;
+}
+
+function getArticleUrl(article) {
+    if (!article) return '#';
+    if (article.slug) {
+        return `/articles/${article.slug}.html`;
+    }
+    return `/article-detail.html?id=${article.id}`;
+}
+
+async function openArticle(articleId) {
+    const article = allArticles.find(a => a.id === articleId);
+    
+    if (!article) {
+        console.error('❌ Article introuvable:', articleId);
+        return;
+    }
+    
+    // 📊 ENREGISTRER VUE DANS SUPABASE
+    await trackArticleViewPermanent(articleId);
+    
+    // Navigation vers article
+    const url = getArticleUrl(article);
+    window.location.href = url;
+}
+
+async function trackArticleViewPermanent(articleId) {
+    try {
+        const sessionKey = `viewed_${articleId}`;
+        if (sessionStorage.getItem(sessionKey)) {
+            console.log('👁️ Article déjà vu dans cette session');
+            return;
+        }
+        
+        console.log('📊 Enregistrement de la vue pour:', articleId);
+        
+        const { error } = await window.supabaseClient
+            .rpc('increment_article_views', { article_id: articleId });
+        
+        if (error) {
+            console.error('❌ Erreur tracking vue:', error);
+            return;
+        }
+        
+        sessionStorage.setItem(sessionKey, 'true');
+        
+        const article = allArticles.find(a => a.id === articleId);
+        if (article) {
+            article.vues = (article.vues || 0) + 1;
+        }
+        
+        console.log('✅ Vue enregistrée');
+        
+    } catch (error) {
+        console.error('❌ Erreur tracking vue:', error);
+    }
+}
+
+function updatePagination(currentPage, totalPages) {
+    const pagination = document.getElementById('pagination');
+    if (!pagination) return;
+    
+    if (totalPages <= 1) {
+        pagination.innerHTML = '';
+        return;
+    }
+    
+    let paginationHTML = '';
+    
+    if (currentPage > 1) {
+        paginationHTML += `<button onclick="changePage(${currentPage - 1})">⬅️ Précédent</button>`;
+    }
+    
+    for (let i = 1; i <= totalPages; i++) {
+        if (i === currentPage) {
+            paginationHTML += `<button class="active">${i}</button>`;
+        } else {
+            paginationHTML += `<button onclick="changePage(${i})">${i}</button>`;
+        }
+    }
+    
+    if (currentPage < totalPages) {
+        paginationHTML += `<button onclick="changePage(${currentPage + 1})">Suivant ➡️</button>`;
+    }
+    
+    pagination.innerHTML = paginationHTML;
+}
+
+function changePage(page) {
+    pageActuelle = page;
+    displayArticlesPaginated(page);
+    const articlesGrid = document.getElementById('articlesGrid');
+    if (articlesGrid) {
+        articlesGrid.scrollIntoView({ behavior: 'smooth' });
+    }
+}
+
+function updateAboutStats() {
+    const totalArticles = allArticles.length;
+    const totalViews = allArticles.reduce((sum, a) => sum + (a.vues || 0), 0);
+    
+    const articlesStat = document.getElementById('totalArticlesStat');
+    const viewsStat = document.getElementById('totalViewsStat');
+    const categoriesStat = document.getElementById('totalCategoriesStat');
+    
+    if (articlesStat) articlesStat.textContent = totalArticles;
+    if (viewsStat) viewsStat.textContent = formatNumber(totalViews);
+    if (categoriesStat) categoriesStat.textContent = '8';
+}
+
+function updateArticleCount() {
+    const articleCount = document.getElementById('articleCount');
+    if (articleCount) {
+        articleCount.textContent = `${allArticles.length} articles`;
+    }
+}
+
+function nextSlide() {
+    if (heroArticles.length === 0) return;
+    currentSlide = (currentSlide + 1) % heroArticles.length;
+    updateSlide();
+}
+
+function prevSlide() {
+    if (heroArticles.length === 0) return;
+    currentSlide = (currentSlide - 1 + heroArticles.length) % heroArticles.length;
+    updateSlide();
+}
+
+function goToSlide(index) {
+    if (heroArticles.length === 0) return;
+    currentSlide = index;
+    updateSlide();
+}
+
+function updateSlide() {
+    const slidesContainer = document.getElementById('heroSlidesContainer');
+    const dots = document.querySelectorAll('.slider-dot');
+    
+    if (!slidesContainer || heroArticles.length === 0) return;
+    
+    slidesContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+    
+    dots.forEach((dot, index) => {
+        dot.classList.toggle('active', index === currentSlide);
+    });
+}
+
+function startAutoSlide() {
+    if (slideInterval) clearInterval(slideInterval);
+    
+    if (heroArticles.length > 1) {
+        slideInterval = setInterval(() => {
+            nextSlide();
+        }, 5000);
+    }
+}
+
+function formatDate(dateString) {
+    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+    return new Date(dateString).toLocaleDateString('fr-FR', options);
+}
+
+function formatNumber(num) {
+    if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+    if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+    return num;
+}
+
+function getInitial(name) {
+    return name ? name.charAt(0).toUpperCase() : 'A';
+}
+
+function getPopularityLabel(vues) {
+    if (vues >= 1000) return '🔥 VIRAL';
+    if (vues >= 500) return '⭐ TOP';
+    if (vues >= 100) return '🚀 TENDANCE';
+    if (vues >= 50) return '💎 POPULAIRE';
+    return '✨ NOUVEAU';
+}
+
+function filterByCategory(category) {
+    const articlesGrid = document.getElementById('articlesGrid');
+    if (articlesGrid) {
+        articlesGrid.scrollIntoView({ behavior: 'smooth' });
+    }
+    console.log('Filtrer par:', category);
+}
+
+function showError(message = 'Erreur de chargement') {
+    const slidesContainer = document.getElementById('heroSlidesContainer');
+    if (slidesContainer) {
+        slidesContainer.innerHTML = `
+            <div class="hero-slide">
+                <div style="background: linear-gradient(135deg, #ef4444, #dc2626); width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: white;">
+                    <div style="text-align: center; padding: 2rem;">
+                        <i class="fas fa-exclamation-circle" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;">${message}</h2>
+                        <p style="font-size: 0.9rem; margin-top: 1rem; opacity: 0.8;">
+                            Vérifiez votre connexion et les politiques RLS
+                        </p>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+}
+
+// ========================================
+// 🔍 RECHERCHE
+// ========================================
+function initAutocomplete() {
+    const input = document.getElementById('headerSearchInput');
+    const results = document.getElementById('searchResults');
+    if (!input || !results) return;
+
+    let timeout;
+    input.addEventListener('input', function() {
+        clearTimeout(timeout);
+        const query = this.value.toLowerCase().trim();
+
+        if (query.length < 2) {
+            results.classList.remove('show');
+            return;
+        }
+
+        timeout = setTimeout(() => {
+            const filtered = allArticles
+                .filter(article => {
+                    return article.titre.toLowerCase().includes(query) ||
+                           article.extrait.toLowerCase().includes(query) ||
+                           article.auteur.toLowerCase().includes(query);
+                })
+                .slice(0, 5);
+
+            if (filtered.length > 0) {
+                results.innerHTML = filtered.map(article => {
+                    const isVideo = article.contentType === 'video' || article.video_url;
+                    return `
+                        <div class="search-result-item" onclick="openArticle('${article.id}')">
+                            <img src="${article.image}" alt="${article.titre}" class="search-result-thumb">
+                            <div class="search-result-info">
+                                <div class="search-result-title">${highlightText(article.titre, query)}</div>
+                                <div class="search-result-meta">
+                                    <span class="search-result-badge">${article.categorie}</span>
+                                    <span>${article.auteur}</span>
+                                    ${isVideo ? '<span>🎥 Vidéo</span>' : ''}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                results.classList.add('show');
+            } else {
+                results.innerHTML = `
+                    <div class="search-result-item" style="justify-content: center;">
+                        <i class="fas fa-search" style="color: var(--gray); font-size: 2rem;"></i>
+                        <div style="text-align: center; color: var(--gray);">
+                            <div style="font-weight: 600;">Aucun résultat</div>
+                            <div style="font-size: 0.85rem;">Essayez avec d'autres mots-clés</div>
+                        </div>
+                    </div>
+                `;
+                results.classList.add('show');
+            }
+        }, 300);
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!input.contains(e.target) && !results.contains(e.target)) {
+            results.classList.remove('show');
+        }
+    });
+}
+
+function highlightText(text, query) {
+    if (!query) return text;
+    const regex = new RegExp(`(${query})`, 'gi');
+    return text.replace(regex, '<strong style="color: var(--primary);">$1</strong>');
+}
+
+function updateDate() {
+    const options = { 
+        weekday: 'long', 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric' 
+    };
+    const date = new Date().toLocaleDateString('fr-FR', options);
+    const dateElement = document.getElementById('currentDate');
+    if (dateElement) {
+        dateElement.textContent = date;
+    }
+}
+
+// ========================================
+// 📱 MOBILE
+// ========================================
+function toggleMobileMenu() {
+    const sidebar = document.getElementById('mobileSidebar');
+    const overlay = document.getElementById('mobileOverlay');
+    if (sidebar && overlay) {
+        sidebar.classList.toggle('show');
+        overlay.classList.toggle('show');
+    }
+}
+
+function openBreakingNews() {
+    const popup = document.getElementById('breakingPopup');
+    const breakingContent = document.getElementById('breakingContent');
+    
+    if (popup && breakingContent) {
+        popup.classList.add('show');
+        displayBreakingNewsContent();
+    }
+}
+
+function closeBreakingNews() {
+    const popup = document.getElementById('breakingPopup');
+    if (popup) {
+        popup.classList.remove('show');
+    }
+}
+
+function displayBreakingNewsContent() {
+    const breakingContent = document.getElementById('breakingContent');
+    if (!breakingContent) return;
+
+    const breakingArticles = allArticles
+        .filter(a => a.sections && a.sections.includes('a-la-une'))
+        .slice(0, 10);
+
+    if (breakingArticles.length === 0) {
+        breakingContent.innerHTML = `
+            <div class="breaking-empty">
+                <i class="fas fa-newspaper"></i>
+                <h3>Aucun article à la une</h3>
+                <p>Revenez plus tard pour les dernières actualités</p>
+            </div>
+        `;
+        return;
+    }
+
+    breakingContent.innerHTML = breakingArticles.map(article => `
+        <div class="breaking-item" onclick="openArticle('${article.id}'); closeBreakingNews();">
+            <div class="breaking-item-header">
+                <span class="breaking-badge">
+                    <i class="fas fa-bolt"></i>
+                    À LA UNE
+                </span>
+                <span class="breaking-time">${formatDate(article.date)}</span>
+            </div>
+            <h3 class="breaking-item-title">${article.titre}</h3>
+            <p class="breaking-item-excerpt">${article.extrait}</p>
+            <div class="breaking-item-meta">
+                <span><i class="fas fa-user"></i> ${article.auteur}</span>
+                <span><i class="fas fa-eye"></i> ${article.vues || 0} vues</span>
+            </div>
+        </div>
+    `).join('');
+}
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadArticles();
+    updateDate();
+    initAutocomplete();
+});
+
+console.log('✅ Script Supabase optimisé chargé');
+</script>
+</body>
+</html>

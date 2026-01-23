@@ -1,0 +1,28 @@
+RewriteEngine On
+
+# Autoriser l'accès aux fichiers JSON
+<Files "articles.json">
+    Require all granted
+</Files>
+
+<Files "*.json">
+    Header always set Access-Control-Allow-Origin "*"
+    Header always set Access-Control-Allow-Methods "GET, POST, OPTIONS"
+    Header always set Access-Control-Allow-Headers "Content-Type"
+</Files>
+
+# Force UTF-8 pour PHP
+php_value default_charset "UTF-8"
+php_value internal_encoding "UTF-8"
+php_value output_encoding "UTF-8"
+
+# Augmenter limites
+php_value memory_limit 256M
+php_value max_execution_time 60
+php_value upload_max_filesize 20M
+php_value post_max_size 25M
+
+# Logs d'erreurs
+php_flag display_errors Off
+php_flag log_errors On
+php_value error_log /tmp/php_errors.log
